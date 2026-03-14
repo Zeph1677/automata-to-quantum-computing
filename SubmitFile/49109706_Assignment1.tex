@@ -366,17 +366,173 @@ Therefore $L$ is regular.
 \newpage\noindent
 \textbf{Question 4} (Complete your full answer to Question 4 on page 4)
 
-% Your answer to Question 4 goes here
+Let $L\subseteq\Sigma^*$ be regular. Then there exists a DFA
+\[
+M=(Q,\Sigma,\delta,q_0,F)
+\]
+such that $L=L(M)$.
+
+We must prove that
+\[
+L^R=\{w^R\mid w\in L\}
+\]
+is also regular.
+
+\medskip
+\noindent\textbf{Construction of an NFA for $L^R$.}
+
+Construct an NFA
+\[
+M'=(Q\cup\{s\},\Sigma,\Delta,s,\{q_0\})
+\]
+where $s\notin Q$ is a new start state, and:
+\begin{itemize}
+	\item For each accept state $f\in F$, add an $\varepsilon$-transition from $s$ to $f$:
+	\[
+	f\in F\implies f\in\Delta(s,\varepsilon).
+	\]
+	(Equivalently, $\Delta(s,\varepsilon)=F$.)
+	\item Reverse every DFA transition:
+	if $\delta(p,a)=q$ in $M$, then in $M'$ put
+	\[
+	p\in\Delta(q,a).
+	\]
+	\item No other transitions are needed (except unspecified transitions go to $\emptyset$).
+\end{itemize}
+
+Intuition:
+\begin{itemize}
+	\item In $M$, acceptance means a path from $q_0$ to some $f\in F$ labeled by $w$.
+	\item In $M'$, we start nondeterministically from such an $f$, and by reversed edges we follow the label in reverse order, ending at $q_0$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Proof of correctness: $L(M')=L^R$.}
+
+We show both inclusions.
+
+\textbf{($\subseteq$)} Let $x\in L(M')$. Then there is an accepting computation of $M'$ on $x$:
+\[
+s\xrightarrow{\varepsilon} f \xrightarrow{x} q_0
+\quad\text{for some }f\in F.
+\]
+Write $x=a_1a_2\cdots a_n$. Because transitions of $M'$ are reversed transitions of $M$,
+the path
+\[
+f\xrightarrow{a_1}r_1\xrightarrow{a_2}\cdots\xrightarrow{a_n}q_0
+\]
+in $M'$ implies the path
+\[
+q_0\xrightarrow{a_n}\cdots\xrightarrow{a_2}r_1\xrightarrow{a_1}f
+\]
+in $M$. Hence $M$ accepts $x^R=a_n\cdots a_2a_1$, so $x^R\in L$, i.e. $x\in L^R$.
+
+\textbf{($\supseteq$)} Let $x\in L^R$. Then $x=w^R$ for some $w\in L$.
+Since $w\in L(M)$, in $M$ there is a path
+\[
+q_0\xrightarrow{w} f
+\quad\text{for some }f\in F.
+\]
+Reverse this path: by construction of $M'$, there is a path
+\[
+f\xrightarrow{w^R} q_0.
+\]
+Because $s\xrightarrow{\varepsilon}f$ is available, $M'$ has
+\[
+s\xrightarrow{\varepsilon} f\xrightarrow{w^R}q_0,
+\]
+so $M'$ accepts $w^R=x$. Therefore $x\in L(M')$.
+
+Thus $L(M')=L^R$.
+
+Finally, every language recognized by an NFA is regular, so $L^R$ is regular.
+
+\[
+\boxed{\text{If }L\text{ is regular, then }L^R\text{ is regular.}}
+\]
 
 \newpage\noindent
 \textbf{Question 5} (Complete your full answer to Question 5 on page 5)
 
-% Your answer to Question 5 goes here
+Let
+\[
+L=\{a^n b^n c^n\mid n\ge 0\}.
+\]
+We prove that $L$ is not regular using the Pumping Lemma.
+
+\medskip
+\noindent\textbf{Assume for contradiction} that $L$ is regular.
+Then there exists a pumping length $p\ge 1$ such that every string
+$w\in L$ with $|w|\ge p$ can be written as
+\[
+w=xyz
+\]
+with:
+\begin{align*}
+|y|&\ge 1,\\
+|xy|&\le p,\\
+xy^iz&\in L\quad\text{for all }i\ge 0.
+\end{align*}
+
+Choose
+\[
+w=a^p b^p c^p.
+\]
+Clearly $w\in L$ and $|w|=3p\ge p$.
+
+Now consider any decomposition $w=xyz$ satisfying $|xy|\le p$ and $|y|\ge 1$.
+Because the first $p$ symbols of $w$ are all $a$'s, both $x$ and $y$ lie entirely
+within that first block of $a$'s. Therefore
+\[
+y=a^t\quad\text{for some }t\ge 1.
+\]
+
+Pump down with $i=0$. Then
+\[
+xy^0z=xz=a^{p-t}b^pc^p.
+\]
+In this string, the number of $a$'s is $p-t$, while the number of $b$'s and $c$'s is $p$.
+Since $t\ge 1$, we have $p-t\neq p$, so the three counts are not equal.
+Hence
+\[
+xz\notin \{a^n b^n c^n\mid n\ge 0\}=L.
+\]
+
+This contradicts the Pumping Lemma requirement that $xy^iz\in L$ for all $i\ge 0$.
+Therefore our assumption was false.
+
+\[
+\boxed{L=\{a^n b^n c^n\mid n\ge 0\}\text{ is not regular.}}
+\]
 
 
 \newpage\noindent
 \textbf{Appendix/References} (Include references and usage of Generative AI on the last page)
 
-% Your references and discussion of AI tools goes here
+\textbf{Generative AI Usage Declaration}
+
+I used ChatGPT (GPT-5.3-Codex) as a study-support tool after attempting the problems.
+I used it to:
+\begin{itemize}
+	\item check DFA definitions and notation;
+	\item verify step-by-step traces for sample strings;
+	\item review proof structure for finite-language regularity, reversal closure, and Pumping Lemma contradiction.
+\end{itemize}
+
+I take full responsibility for the submitted solutions and can explain and defend each step.
+
+\medskip
+\textbf{Prompt examples used}
+\begin{itemize}
+	\item "Construct a DFA over $\{0,1\}$ where the number of 1s is divisible by 3 and explain why it works."
+	\item "Show product construction for even length and containing at least one 1, with full transition table and traces."
+	\item "Provide a Pumping Lemma proof that $\{a^n b^n c^n\mid n\ge 0\}$ is not regular."
+\end{itemize}
+
+\medskip
+\textbf{References}
+\begin{itemize}
+	\item COMP2048 course lectures and tutorial materials (Weeks 1--3): DFA/NFA, closure properties, Pumping Lemma.
+\end{itemize}
 
 \end{document}
