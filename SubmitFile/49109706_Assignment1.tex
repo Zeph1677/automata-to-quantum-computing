@@ -46,17 +46,322 @@ Note: Please enter the name, student ID number and student email to reflect your
 \bigskip\noindent
 \textbf{Question 1} (Complete your full answer to Question 1 on page 1)
 
-% Your answer to Question 1 goes here
+Let
+\[
+L=\{w\in\{0,1\}^*\mid \#_1(w)\equiv 0\pmod 3\},
+\]
+where $\#_1(w)$ denotes the number of $1$'s in $w$.
+
+\medskip
+\noindent\textbf{(a) DFA construction for divisibility by 3.}
+
+Define a DFA
+\[
+M=(Q,\Sigma,\delta,q_0,F)
+\]
+as follows:
+\[
+Q=\{q_0,q_1,q_2\},\quad \Sigma=\{0,1\},\quad q_0\text{ is the start state},\quad F=\{q_0\}.
+\]
+Interpretation of states:
+\begin{itemize}
+	\item $q_0$: the number of $1$'s read so far is $\equiv 0\pmod 3$;
+	\item $q_1$: the number of $1$'s read so far is $\equiv 1\pmod 3$;
+	\item $q_2$: the number of $1$'s read so far is $\equiv 2\pmod 3$.
+\end{itemize}
+
+Transition function:
+\[
+\delta(q_i,0)=q_i\quad (i=0,1,2),
+\]
+since reading $0$ does not change the number of $1$'s, and
+\[
+\delta(q_0,1)=q_1,\quad \delta(q_1,1)=q_2,\quad \delta(q_2,1)=q_0,
+\]
+since each $1$ increases the count by $1$ modulo $3$.
+
+Equivalent transition table:
+\[
+\begin{array}{c|cc}
+\delta & 0 & 1\\\hline
+q_0 & q_0 & q_1\\
+q_1 & q_1 & q_2\\
+q_2 & q_2 & q_0
+\end{array}
+\]
+
+This DFA accepts exactly those strings whose number of $1$'s is divisible by $3$.
+
+\medskip
+\noindent\textit{Correctness invariant:} after reading any prefix $x\in\{0,1\}^*$, the automaton is in state
+$q_r$ where
+\[
+r\equiv \#_1(x)\pmod 3.
+\]
+This holds initially for $x=\varepsilon$ (state $q_0$), is preserved by reading $0$ (residue unchanged), and is preserved by reading $1$ (residue increases by $1$ modulo $3$). Therefore, a full string $w$ is accepted iff the final state is $q_0$, iff $\#_1(w)\equiv 0\pmod 3$.
+
+\medskip
+\noindent\textbf{(b) Trace on given inputs.}
+
+For each string, we start in $q_0$ and follow transitions symbol by symbol.
+
+\begin{enumerate}
+	\item $w=0110$:
+	\[
+	q_0\xrightarrow{0}q_0\xrightarrow{1}q_1\xrightarrow{1}q_2\xrightarrow{0}q_2.
+	\]
+	Final state is $q_2\notin F$, so \textbf{reject}.
+	(Indeed, $0110$ has $2$ ones, and $2\not\equiv 0\pmod 3$.)
+
+	\item $w=111$:
+	\[
+	q_0\xrightarrow{1}q_1\xrightarrow{1}q_2\xrightarrow{1}q_0.
+	\]
+	Final state is $q_0\in F$, so \textbf{accept}.
+	(It has $3$ ones, and $3\equiv 0\pmod 3$.)
+
+	\item $w=1101$:
+	\[
+	q_0\xrightarrow{1}q_1\xrightarrow{1}q_2\xrightarrow{0}q_2\xrightarrow{1}q_0.
+	\]
+	Final state is $q_0\in F$, so \textbf{accept}.
+	(It has $3$ ones, and $3\equiv 0\pmod 3$.)
+
+	\item $w=\varepsilon$:
+	no symbols are read, so we remain at $q_0$.
+	Since $q_0\in F$, \textbf{accept}.
+	(It has $0$ ones, and $0\equiv 0\pmod 3$.)
+\end{enumerate}
+
+All outcomes are consistent with the definition of $L$.
+
+\medskip
+\noindent\textbf{(c) Generalization to divisibility by an arbitrary integer $k$.}
+
+For any fixed integer $k\ge 1$, construct
+\[
+M_k=(Q_k,\Sigma,\delta_k,q_0,F_k)
+\]
+with
+\[
+Q_k=\{q_0,q_1,\dots,q_{k-1}\},\quad \Sigma=\{0,1\},\quad F_k=\{q_0\}.
+\]
+State meaning: $q_i$ represents that the number of $1$'s seen so far is congruent to $i\pmod k$.
+
+Define transitions by
+\[
+\delta_k(q_i,0)=q_i,
+\]
+and
+\[
+\delta_k(q_i,1)=q_{(i+1)\bmod k}
+\quad\text{for }i=0,1,\dots,k-1.
+\]
+
+Why this works:
+\begin{itemize}
+	\item Reading $0$ leaves the count of $1$'s unchanged, so the residue class does not change.
+	\item Reading $1$ increases the count by $1$, so the residue moves from $i$ to $(i+1)\bmod k$.
+	\item A string is accepted exactly when the final residue is $0$, i.e., when the number of $1$'s is divisible by $k$.
+\end{itemize}
+
+Hence this gives a uniform DFA construction for ``number of $1$'s divisible by $k$'' for any $k$.
 
 \newpage\noindent
 \textbf{Question 2} (Complete your full answer to Question 2 on page 2)
 
-% Your answer to Question 2 goes here
+We need a DFA for
+\[
+L=\{w\in\{0,1\}^*\mid w\text{ has even length and contains at least one }1\}.
+\]
+
+\medskip
+\noindent\textbf{(a) Write $L$ as an intersection $A\cap B$.}
+
+Define
+\[
+A=\{w\in\{0,1\}^*\mid |w|\text{ is even}\},
+\]
+\[
+B=\{w\in\{0,1\}^*\mid w\text{ contains at least one }1\}.
+\]
+Then clearly
+\[
+L=A\cap B.
+\]
+
+\medskip
+\noindent\textbf{(b) Construct DFAs $M_A$ and $M_B$.}
+
+\textbf{DFA $M_A$ for even length:}
+\[
+M_A=(Q_A,\Sigma,\delta_A,E,F_A)
+\]
+with
+\[
+Q_A=\{E,O\},\quad \Sigma=\{0,1\},\quad F_A=\{E\}.
+\]
+Meaning:
+\begin{itemize}
+	\item $E$: number of symbols read so far is even;
+	\item $O$: number of symbols read so far is odd.
+\end{itemize}
+Transitions (each new symbol flips parity):
+\[
+\delta_A(E,0)=O,\ \delta_A(E,1)=O,\ \delta_A(O,0)=E,\ \delta_A(O,1)=E.
+\]
+
+\textbf{DFA $M_B$ for containing at least one $1$:}
+\[
+M_B=(Q_B,\Sigma,\delta_B,N,F_B)
+\]
+with
+\[
+Q_B=\{N,Y\},\quad \Sigma=\{0,1\},\quad F_B=\{Y\}.
+\]
+Meaning:
+\begin{itemize}
+	\item $N$: no $1$ has been seen yet;
+	\item $Y$: at least one $1$ has been seen.
+\end{itemize}
+Transitions:
+\[
+\delta_B(N,0)=N,\ \delta_B(N,1)=Y,\ \delta_B(Y,0)=Y,\ \delta_B(Y,1)=Y.
+\]
+
+\medskip
+\noindent\textbf{(c) Product construction for $L=A\cap B$.}
+
+Define
+\[
+M=(Q,\Sigma,\delta,q_s,F)
+\]
+where
+\[
+Q=Q_A\times Q_B=\{(E,N),(O,N),(E,Y),(O,Y)\},\quad \Sigma=\{0,1\},
+\]
+\[
+q_s=(E,N),\quad F=F_A\times F_B=\{(E,Y)\}.
+\]
+The transition function is
+\[
+\delta\big((p,q),a\big)=\big(\delta_A(p,a),\delta_B(q,a)\big).
+\]
+
+Equivalent transition table:
+\[
+\begin{array}{c|cc}
+\delta & 0 & 1\\\hline
+(E,N) & (O,N) & (O,Y)\\
+(O,N) & (E,N) & (E,Y)\\
+(E,Y) & (O,Y) & (O,Y)\\
+(O,Y) & (E,Y) & (E,Y)
+\end{array}
+\]
+
+This accepts exactly when both conditions hold simultaneously:
+even length (first component $E$) and at least one $1$ seen (second component $Y$).
+
+\medskip
+\noindent\textbf{(d) Trace on 0110, 001, 00, and $\varepsilon$.}
+
+Start state is always $(E,N)$.
+
+\begin{enumerate}
+	\item $w=0110$:
+	\[
+	(E,N)\xrightarrow{0}(O,N)\xrightarrow{1}(E,Y)\xrightarrow{1}(O,Y)\xrightarrow{0}(E,Y).
+	\]
+	Final state $(E,Y)\in F$, so \textbf{accept}.
+	(Length $4$ is even, and the string contains $1$.)
+
+	\item $w=001$:
+	\[
+	(E,N)\xrightarrow{0}(O,N)\xrightarrow{0}(E,N)\xrightarrow{1}(O,Y).
+	\]
+	Final state $(O,Y)\notin F$, so \textbf{reject}.
+	(Contains a $1$, but length $3$ is odd.)
+
+	\item $w=00$:
+	\[
+	(E,N)\xrightarrow{0}(O,N)\xrightarrow{0}(E,N).
+	\]
+	Final state $(E,N)\notin F$, so \textbf{reject}.
+	(Length is even, but it contains no $1$.)
+
+	\item $w=\varepsilon$:
+	no symbols are read, so state remains $(E,N)$.
+	Since $(E,N)\notin F$, \textbf{reject}.
+	($\varepsilon$ has even length $0$, but contains no $1$.)
+\end{enumerate}
+
+All four outcomes match the language definition of $L$.
 
 \newpage\noindent
 \textbf{Question 3} (Complete your full answer to Question 3 on page 3)
 
-% Your answer to Question 3 goes here
+\textbf{Claim:} Every finite language is regular.
+
+\medskip
+\noindent\textbf{Step 1: A DFA for a language containing exactly one string.}
+
+Let $w=a_1a_2\cdots a_n\in\Sigma^*$ be fixed. Consider the language
+\[
+\{w\}.
+\]
+Construct a DFA
+\[
+M_w=(Q,\Sigma,\delta,q_0,F)
+\]
+as follows:
+\begin{itemize}
+	\item States: $Q=\{q_0,q_1,\dots,q_n,d\}$, where $d$ is a dead (trap) state.
+	\item Start state: $q_0$.
+	\item Accept states: $F=\{q_n\}$.
+	\item Intended meaning: $q_i$ means ``the first $i$ symbols read so far match the first $i$ symbols of $w$.''
+\end{itemize}
+
+Define transitions by:
+\begin{itemize}
+	\item For $i=0,1,\dots,n-1$:
+	\[
+	\delta(q_i,a_{i+1})=q_{i+1},
+	\]
+	and for every $b\in\Sigma$ with $b\neq a_{i+1}$, set
+	\[
+	\delta(q_i,b)=d.
+	\]
+	\item From $q_n$, for every $b\in\Sigma$, set $\delta(q_n,b)=d$ (so extra symbols are rejected).
+	\item From the dead state, for every $b\in\Sigma$, set $\delta(d,b)=d$.
+\end{itemize}
+
+Why correct: the only way to end in the accept state $q_n$ is to read exactly
+$a_1,a_2,\dots,a_n$ with no mismatch and no extra symbols. Hence
+\[
+L(M_w)=\{w\}.
+\]
+So every singleton language is regular.
+
+\medskip
+\noindent\textbf{Step 2: Extend to any finite language.}
+
+Let $L\subseteq\Sigma^*$ be finite. Then either:
+\begin{itemize}
+	\item $L=\emptyset$, which is regular, or
+	\item $L=\{w_1,w_2,\dots,w_m\}$ for some $m\ge 1$.
+\end{itemize}
+
+For each $i$, by Step 1 the singleton $\{w_i\}$ is regular.
+Also,
+\[
+L=\{w_1\}\cup\{w_2\}\cup\cdots\cup\{w_m\}.
+\]
+Regular languages are closed under union, and this is a finite union.
+Therefore $L$ is regular.
+
+\[
+\boxed{\text{Every finite language is regular.}}
+\]
 
 \newpage\noindent
 \textbf{Question 4} (Complete your full answer to Question 4 on page 4)
