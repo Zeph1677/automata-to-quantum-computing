@@ -44,7 +44,7 @@ Note: Please enter the name, student ID number and student email to reflect your
 %% ENTER YOUR ANSWERS BELOW %%
 %=============================
 \bigskip\noindent
-\textbf{Question 1}
+\textbf{Question 1: DFA construction for divisibility by 3.}
 
 Let
 \[
@@ -53,7 +53,7 @@ L=\{w\in\{0,1\}^*\mid \#_1(w)\equiv 0\pmod 3\},
 where $\#_1(w)$ denotes the number of $1$'s in $w$.
 
 \medskip
-\noindent\textbf{(a) DFA construction for divisibility by 3.}
+\noindent\textbf{(a) Construct a DFA for $L$.}
 
 Define a DFA
 \[
@@ -69,6 +69,12 @@ Interpretation of states:
 	\item $q_1$: the number of $1$'s read so far is $\equiv 1\pmod 3$;
 	\item $q_2$: the number of $1$'s read so far is $\equiv 2\pmod 3$.
 \end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.3\textwidth]{../plot/Q1_a.jpg}
+    %\caption{DFA for divisibility by 3}
+\end{figure}
 
 Transition function:
 \[
