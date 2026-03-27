@@ -78,6 +78,25 @@ Interpretation of states:
 	%\caption{DFA for divisibility by 3}
 \end{figure}
 
+% This DFA accepts exactly those strings whose number of $1$'s is divisible by $3$.
+% \begin{figure}[ht]
+% \centering
+% \begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
+%   \node[state, initial, accepting] (q0) {$q_0$};
+%   \node[state] (q1) [right=of q0] {$q_1$};
+%   \node[state] (q2) [below=of q1] {$q_2$};
+
+%   \path[->]
+%     (q0) edge [loop above] node {0} ()
+%          edge node {1} (q1)
+%     (q1) edge [loop right] node {0} ()
+%          edge node {1} (q2)
+%     (q2) edge [loop below] node {0} ()
+%          edge [bend left] node {1} (q0);
+% \end{tikzpicture}
+% %\caption{DFA for divisibility by 3}
+% \end{figure}
+
 Transition function:
 \[
 \delta(q_i,0)=q_i\quad (i=0,1,2),
@@ -98,7 +117,6 @@ q_2 & q_2 & q_0
 \end{array}
 \]
 
-This DFA accepts exactly those strings whose number of $1$'s is divisible by $3$.
 
 \medskip
 \noindent\textit{Correctness invariant:} after reading any prefix $x\in\{0,1\}^*$, the automaton is in state
@@ -291,6 +309,7 @@ Equivalent transition table:
 % \end{tikzpicture}
 % \end{center}
 
+
 This accepts exactly when both conditions hold simultaneously:
 even length (first component $E$) and at least one $1$ seen (second component $Y$).
 
@@ -366,6 +385,34 @@ Define transitions by:
 	\item From $q_n$, for every $b\in\Sigma$, set $\delta(q_n,b)=d$ (so extra symbols are rejected).
 	\item From the dead state, for every $b\in\Sigma$, set $\delta(d,b)=d$.
 \end{itemize}
+
+% \begin{figure}[ht]
+% \centering
+% \begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+%   \node[state, initial] (q0) {$q_0$};
+%   \node[state] (q1) [right=of q0] {$q_1$};
+%   \node[state] (q2) [right=of q1] {$q_2$};
+%   \node[state, accepting] (q3) [right=of q2] {$q_3$};
+%   \node[state] (d) [below=of q2] {$d$};
+
+%   \path[->]
+% 	(q0) edge node {$a_1$} (q1)
+% 		 edge [bend left] node [above] {others} (d)
+% 	(q1) edge node {$a_2$} (q2)
+% 		 edge [bend left] node [above] {others} (d)
+% 	(q2) edge node {$a_3$} (q3)
+% 		 edge [bend left] node [right] {others} (d)
+% 	(q3) edge [bend left] node [right] {any} (d)
+% 	(d) edge [loop below] node {any} ();
+% \end{tikzpicture}
+% %\caption{DFA accepting only $w=a_1a_2a_3$}
+% \end{figure}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.4\textwidth]{../plot/Q3.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
 
 Why correct: the only way to end in the accept state $q_n$ is to read exactly
 $a_1,a_2,\dots,a_n$ with no mismatch and no extra symbols. Hence
