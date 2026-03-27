@@ -288,30 +288,6 @@ Transitions:
 \medskip
 \noindent\textbf{(c) Product construction for $L=A\cap B$.}
 
-\begin{figure}[ht]
-	\centering
-	\includegraphics[width=0.4\textwidth]{../plot/Q2_c.jpg}
-	%\caption{DFA for divisibility by 3}
-\end{figure}
-% \begin{center}
-% \begin{tikzpicture}[shorten >=1pt,node distance=3cm,on grid,auto]
-%   \node[state,initial]   (EN)              {$(E,N)$};
-%   \node[state]           (ON) [right=of EN] {$(O,N)$};
-%   \node[state,accepting] (EY) [below=of EN] {$(E,Y)$};
-%   \node[state]           (OY) [right=of EY] {$(O,Y)$};
-
-%   \path[->]
-%     (EN) edge [bend left] node {0} (ON)
-%          edge [bend left] node [left] {1} (OY)
-%     (ON) edge [bend left] node [above] {0} (EN)
-%          edge [bend left] node {1} (EY)
-%     (EY) edge [loop below] node {1} ()
-%          edge node {0} (OY)
-%     (OY) edge [loop right] node {1} ()
-%          edge [bend left] node {0} (EY);
-% \end{tikzpicture}
-% \end{center}
-
 Define
 \[
 M=(Q,\Sigma,\delta,q_s,F)
@@ -340,7 +316,27 @@ Equivalent transition table:
 \end{array}
 \]
 
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.4\textwidth]{../plot/Q2_c.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+% \begin{center}
+% \begin{tikzpicture}[shorten >=1pt,node distance=3cm,on grid,auto]
+%   \node[state,initial]   (EN)              {$(E,N)$};
+%   \node[state]           (ON) [right=of EN] {$(O,N)$};
+%   \node[state,accepting] (EY) [below=of EN] {$(E,Y)$};
+%   \node[state]           (OY) [right=of EY] {$(O,Y)$};
 
+%   \path[->]
+%     (EN) edge [bend left] node {0} (ON)
+%          edge [bend left] node [left] {1} (OY)
+%     (ON) edge [bend left] node [above] {0} (EN)
+%          edge [bend left] node {1} (EY)
+%     (EY) edge node {0,1} (OY)
+%     (OY) edge [bend left] node {0,1} (EY);
+% \end{tikzpicture}
+% \end{center}
 
 This accepts exactly when both conditions hold simultaneously:
 even length (first component $E$) and at least one $1$ seen (second component $Y$).
