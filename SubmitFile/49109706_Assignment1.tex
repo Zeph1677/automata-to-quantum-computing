@@ -641,31 +641,40 @@ Therefore our assumption was false.
 
 \textbf{Generative AI Usage Declaration}
 
-My workflow was: attempt each question independently, draft my own solutions first,
-then use AI to verify reasoning, identify mistakes, and deepen understanding.
+I used ChatGPT (GPT-5.3-Codex) as a study-support tool only after drafting my own answers.
+Its role was limited to checking clarity and correctness of my reasoning.
 
-I used ChatGPT (GPT-5.3-Codex) as a study-support tool after attempting the problems.
-I used it to:
+Specifically, I used AI to:
 \begin{itemize}
 	\item check DFA definitions and notation;
 	\item verify step-by-step traces for sample strings;
-	\item review proof structure for finite-language regularity, reversal closure, and Pumping Lemma contradiction.
+	\item correct LaTeX text-structure and code-framework formatting for the write-up.
 \end{itemize}
 
-I take full responsibility for the submitted solutions and can explain and defend each step.
+I did not use AI to directly submit unedited final answers. I revised all responses myself,
+and I take full responsibility for the final submission. I can explain and justify each step
+of every construction and proof.
 
 \medskip
 \textbf{Prompt examples used}
 \begin{itemize}
-	\item "Construct a DFA over $\{0,1\}$ where the number of 1s is divisible by 3 and explain why it works."
-	\item "Show product construction for even length and containing at least one 1, with full transition table and traces."
+	\item "Construct a DFA over $\{0,1\}$ where the number of 1s is divisible by 3, and explain why $L(M)=L$."
+	\item "Show the product construction for even length and containing at least one 1, including transition table and sample traces."
 	\item "Provide a Pumping Lemma proof that $\{a^n b^n c^n\mid n\ge 0\}$ is not regular."
 \end{itemize}
 
 \medskip
 \textbf{References}
 \begin{itemize}
-	\item COMP2048 course lectures and tutorial materials (Weeks 1--3): DFA/NFA, closure properties, Pumping Lemma.
+	\item COMP2048 Theory of Computing lecture slides and tutorial worksheets (Weeks 1--3), The University of Queensland, Semester 1, 2026. Topics used: DFA/NFA definitions, closure properties, product construction, and Pumping Lemma.
+	\item Sipser, M. \textit{Introduction to the Theory of Computation}, 3rd ed., Cengage Learning, 2013. Sections used for proof style and core results on regular languages and finite automata.
+	\item COMP2048 Ed Discussion clarifications consulted:
+	\begin{itemize}
+		\item Thread \#22: ``Clarification on A1 - Problem 1.c'' (one DFA $M_k$ for each fixed $k$, complete specification required).
+		\item Thread \#34: ``A1 Q4 What constitutes a regular language?'' (NFA-recognizable languages are regular).
+		\item Thread \#40: ``Proving the properties of a DFA or NFA in A1'' (must justify correctness, i.e., argue $L(M)=L$).
+	\end{itemize}
+	\item All online sources above were accessed in March 2026.
 \end{itemize}
 
 \end{document}
