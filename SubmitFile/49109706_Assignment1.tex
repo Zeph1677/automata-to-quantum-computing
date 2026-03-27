@@ -232,6 +232,20 @@ Meaning:
 	\item $E$: number of symbols read so far is even;
 	\item $O$: number of symbols read so far is odd.
 \end{itemize}
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.3\textwidth]{../plot/Q2_b1.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+% \begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
+%   \node[state, initial, accepting] (E) {E};
+%   \node[state] (O) [right=of E] {O};
+
+%   \path[->]
+%     (E) edge [bend left] node {0,1} (O)
+%     (O) edge [bend left] node {0,1} (E);
+% \end{tikzpicture}
+
 Transitions (each new symbol flips parity):
 \[
 \delta_A(E,0)=O,\ \delta_A(E,1)=O,\ \delta_A(O,0)=E,\ \delta_A(O,1)=E.
@@ -250,6 +264,22 @@ Meaning:
 	\item $N$: no $1$ has been seen yet;
 	\item $Y$: at least one $1$ has been seen.
 \end{itemize}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.3\textwidth]{../plot/Q2_b2.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+% \begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
+%   \node[state, initial] (N) {N};
+%   \node[state, accepting] (Y) [right=of N] {Y};
+
+%   \path[->]
+%     (N) edge [loop above] node {0} ()
+%         edge [bend left] node {1} (Y)
+%     (Y) edge [loop above] node {0,1} ();
+% \end{tikzpicture}
+
 Transitions:
 \[
 \delta_B(N,0)=N,\ \delta_B(N,1)=Y,\ \delta_B(Y,0)=Y,\ \delta_B(Y,1)=Y.
@@ -258,36 +288,9 @@ Transitions:
 \medskip
 \noindent\textbf{(c) Product construction for $L=A\cap B$.}
 
-Define
-\[
-M=(Q,\Sigma,\delta,q_s,F)
-\]
-where
-\[
-Q=Q_A\times Q_B=\{(E,N),(O,N),(E,Y),(O,Y)\},\quad \Sigma=\{0,1\},
-\]
-\[
-q_s=(E,N),\quad F=F_A\times F_B=\{(E,Y)\}.
-\]
-The transition function is
-\[
-\delta\big((p,q),a\big)=\big(\delta_A(p,a),\delta_B(q,a)\big).
-\]
-
-Equivalent transition table:
-\[
-\begin{array}{c|cc}
-\delta & 0 & 1\\\hline
-(E,N) & (O,N) & (O,Y)\\
-(O,N) & (E,N) & (E,Y)\\
-(E,Y) & (O,Y) & (O,Y)\\
-(O,Y) & (E,Y) & (E,Y)
-\end{array}
-\]
-
 \begin{figure}[ht]
 	\centering
-	\includegraphics[width=0.4\textwidth]{../plot/Q2_b.jpg}
+	\includegraphics[width=0.4\textwidth]{../plot/Q2_c.jpg}
 	%\caption{DFA for divisibility by 3}
 \end{figure}
 % \begin{center}
@@ -308,6 +311,35 @@ Equivalent transition table:
 %          edge [bend left] node {0} (EY);
 % \end{tikzpicture}
 % \end{center}
+
+Define
+\[
+M=(Q,\Sigma,\delta,q_s,F)
+\]
+where
+\[
+Q=Q_A\times Q_B=\{(E,N),(O,N),(E,Y),(O,Y)\},\quad \Sigma=\{0,1\},
+\]
+\[
+q_s=(E,N),\quad F=F_A\times F_B=\{(E,Y)\}.
+\]
+The transition function is
+\[
+\delta\big((p,q),a\big)=\big(\delta_A(p,a),\delta_B(q,a)\big).
+\]
+
+
+Equivalent transition table:
+\[
+\begin{array}{c|cc}
+\delta & 0 & 1\\\hline
+(E,N) & (O,N) & (O,Y)\\
+(O,N) & (E,N) & (E,Y)\\
+(E,Y) & (O,Y) & (O,Y)\\
+(O,Y) & (E,Y) & (E,Y)
+\end{array}
+\]
+
 
 
 This accepts exactly when both conditions hold simultaneously:
