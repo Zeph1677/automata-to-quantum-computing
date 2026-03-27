@@ -16,6 +16,8 @@
 
 \usepackage{graphicx,amssymb,caption,amsmath}
 %\usepackage{minted} % For including pretty code
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{geometry}
 \geometry{margin=13mm, bottom=20mm}
@@ -70,10 +72,10 @@ Interpretation of states:
 	\item $q_2$: the number of $1$'s read so far is $\equiv 2\pmod 3$.
 \end{itemize}
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.3\textwidth]{../plot/Q1_a.jpg}
-    %\caption{DFA for divisibility by 3}
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.3\textwidth]{../plot/Q1_a.jpg}
+	%\caption{DFA for divisibility by 3}
 \end{figure}
 
 Transition function:
@@ -264,6 +266,30 @@ Equivalent transition table:
 (O,Y) & (E,Y) & (E,Y)
 \end{array}
 \]
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.4\textwidth]{../plot/Q2_b.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+% \begin{center}
+% \begin{tikzpicture}[shorten >=1pt,node distance=3cm,on grid,auto]
+%   \node[state,initial]   (EN)              {$(E,N)$};
+%   \node[state]           (ON) [right=of EN] {$(O,N)$};
+%   \node[state,accepting] (EY) [below=of EN] {$(E,Y)$};
+%   \node[state]           (OY) [right=of EY] {$(O,Y)$};
+
+%   \path[->]
+%     (EN) edge [bend left] node {0} (ON)
+%          edge [bend left] node [left] {1} (OY)
+%     (ON) edge [bend left] node [above] {0} (EN)
+%          edge [bend left] node {1} (EY)
+%     (EY) edge [loop below] node {1} ()
+%          edge node {0} (OY)
+%     (OY) edge [loop right] node {1} ()
+%          edge [bend left] node {0} (EY);
+% \end{tikzpicture}
+% \end{center}
 
 This accepts exactly when both conditions hold simultaneously:
 even length (first component $E$) and at least one $1$ seen (second component $Y$).
