@@ -119,12 +119,24 @@ q_2 & q_2 & q_0
 
 
 \medskip
-\noindent\textit{Correctness invariant:} after reading any prefix $x\in\{0,1\}^*$, the automaton is in state
-$q_r$ where
+\noindent\textit{Correctness (showing $L(M)=L$):}
+
+Invariant: after reading any prefix $x\in\{0,1\}^*$, the automaton is in state $q_r$ where
 \[
 r\equiv \#_1(x)\pmod 3.
 \]
-This holds initially for $x=\varepsilon$ (state $q_0$), is preserved by reading $0$ (residue unchanged), and is preserved by reading $1$ (residue increases by $1$ modulo $3$). Therefore, a full string $w$ is accepted iff the final state is $q_0$, iff $\#_1(w)\equiv 0\pmod 3$.
+This is true initially for $x=\varepsilon$ (state $q_0$), preserved by reading $0$ (residue unchanged), and preserved by reading $1$ (residue increases by $1$ modulo $3$).
+
+Now let $w\in\{0,1\}^*$. By the invariant, after reading $w$ the machine is in $q_r$ with
+\[
+r\equiv \#_1(w)\pmod 3.
+\]
+So:
+\begin{itemize}
+\item If $w\in L$, then $\#_1(w)\equiv 0\pmod 3$, hence $r=0$ and the final state is $q_0\in F$, so $M$ accepts $w$.
+\item If $M$ accepts $w$, then the final state is $q_0$, so $r=0$, hence $\#_1(w)\equiv 0\pmod 3$, which means $w\in L$.
+\end{itemize}
+Therefore $L(M)=L$.
 
 \medskip
 \noindent\textbf{(b) Trace on given inputs.}
@@ -164,7 +176,7 @@ All outcomes are consistent with the definition of $L$.
 \medskip
 \noindent\textbf{(c) Generalization to divisibility by an arbitrary integer $k$.}
 
-For any fixed integer $k\ge 1$, construct
+For each fixed integer $k\ge 2$, define one DFA $M_k$ (so this is a family $\{M_k\}_{k\ge 2}$, not a single DFA that handles all $k$ at once):
 \[
 M_k=(Q_k,\Sigma,\delta_k,q_0,F_k)
 \]
@@ -191,7 +203,18 @@ Why this works:
 	\item A string is accepted exactly when the final residue is $0$, i.e., when the number of $1$'s is divisible by $k$.
 \end{itemize}
 
-Hence this gives a uniform DFA construction for ``number of $1$'s divisible by $k$'' for any $k$.
+Hence, for every fixed $k\ge 2$, this completely specifies a DFA $M_k$ for ``number of $1$'s divisible by $k$''.
+
+\medskip
+\noindent\textit{Correctness for general $k$:} using the same invariant argument, after reading any prefix $x$, the machine is in $q_i$ where
+\[
+i\equiv \#_1(x)\pmod k.
+\]
+Thus for any full string $w$, $M_k$ accepts $w$ iff the final state is $q_0$ iff
+\[
+\#_1(w)\equiv 0\pmod k,
+\]
+which is exactly the target language.
 
 \newpage\noindent
 \textbf{Question 2} 
