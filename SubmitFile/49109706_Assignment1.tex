@@ -274,6 +274,12 @@ Transitions (each new symbol flips parity):
 \delta_A(E,0)=O,\ \delta_A(E,1)=O,\ \delta_A(O,0)=E,\ \delta_A(O,1)=E.
 \]
 
+\medskip
+\noindent\textit{Correctness for $M_A$:}
+After reading any prefix $x$, the automaton is in state $E$ iff $|x|$ is even, and in state $O$ iff $|x|$ is odd.
+This holds initially at $\varepsilon$ (state $E$), and each input symbol flips parity, so the invariant is preserved.
+Therefore $M_A$ accepts exactly those strings of even length, i.e., $L(M_A)=A$.
+
 \textbf{DFA $M_B$ for containing at least one $1$:}
 \[
 M_B=(Q_B,\Sigma,\delta_B,N,F_B)
@@ -307,6 +313,13 @@ Transitions:
 \[
 \delta_B(N,0)=N,\ \delta_B(N,1)=Y,\ \delta_B(Y,0)=Y,\ \delta_B(Y,1)=Y.
 \]
+
+\medskip
+\noindent\textit{Correctness for $M_B$:}
+State $N$ means no $1$ has appeared so far, and state $Y$ means at least one $1$ has appeared.
+Reading $0$ preserves this property, while reading $1$ moves to (or stays in) $Y$.
+Hence the invariant is maintained for every prefix, and acceptance in $Y$ is equivalent to ``contains at least one $1$''.
+So $L(M_B)=B$.
 
 \medskip
 \noindent\textbf{(c) Product construction for $L=A\cap B$.}
@@ -363,6 +376,19 @@ Equivalent transition table:
 
 This accepts exactly when both conditions hold simultaneously:
 even length (first component $E$) and at least one $1$ seen (second component $Y$).
+
+\medskip
+\noindent\textit{Correctness for product DFA $M$:}
+For any prefix $x$, the first component of the current state equals the state reached by $M_A$ on $x$, and the second component equals the state reached by $M_B$ on $x$.
+This follows directly from
+\[
+\delta\big((p,q),a\big)=\big(\delta_A(p,a),\delta_B(q,a)\big).
+\]
+Thus $M$ is in $(E,Y)$ after reading $w$ iff $M_A$ accepts $w$ and $M_B$ accepts $w$.
+Therefore
+\[
+L(M)=L(M_A)\cap L(M_B)=A\cap B=L.
+\]
 
 \medskip
 \noindent\textbf{(d) Trace on 0110, 001, 00, and $\varepsilon$.}
@@ -471,6 +497,12 @@ $a_1,a_2,\dots,a_n$ with no mismatch and no extra symbols. Hence
 L(M_w)=\{w\}.
 \]
 So every singleton language is regular.
+
+\medskip
+\noindent\textit{Invariant view for $M_w$:}
+after reading a prefix $x$, the machine is in $q_i$ exactly when $x=a_1\cdots a_i$.
+Any mismatch (or any symbol after reaching $q_n$) moves to dead state $d$, from which acceptance is impossible.
+Hence acceptance occurs exactly for the full target string $w$ and no other string.
 
 \medskip
 \noindent\textbf{Step 2: Extend to any finite language.}
