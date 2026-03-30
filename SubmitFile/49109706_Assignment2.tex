@@ -106,7 +106,107 @@ L(G') = \{a^i b^j \mid i\ge 1,\ j\ge 1\} = a^+b^+.
 \newpage\noindent
 \textbf{Question 2}
 
-% Your answer to Question 2 goes here
+Consider
+\[
+L=\{a^i b^j c^k\mid i,j,k\ge 0\ \text{and}\ (i=j\ \text{or}\ j=k)\}.
+\]
+
+\textbf{(a) A CFG for $L$.}
+
+Write $L=L_1\cup L_2$, where
+\[
+L_1=\{a^n b^n c^k\mid n,k\ge 0\},\qquad
+L_2=\{a^i b^n c^n\mid i,n\ge 0\}.
+\]
+A CFG is:
+\[
+\begin{aligned}
+S &\to S_1 \mid S_2 \\
+S_1 &\to AC \\
+A &\to aAb \mid \epsilon \\
+C &\to cC \mid \epsilon \\
+S_2 &\to aS_2 \mid B \\
+B &\to bBc \mid \epsilon
+\end{aligned}
+\]
+
+Here $S_1$ generates the case $i=j$, and $S_2$ generates the case $j=k$.
+
+\medskip
+\textbf{(b) A PDA for $L$ (state-diagram style transitions).}
+
+Use a nondeterministic PDA that branches at the start.
+
+States: $q_0$ (start), $q_1,q_2,q_3$ for branch $i=j$, $q_4,q_5,q_6$ for branch $j=k$, and $q_{acc}$.
+
+Stack alphabet: $\Gamma=\{Z_0,A,B\}$ (with bottom symbol $Z_0$). Input alphabet: $\Sigma=\{a,b,c\}$.
+
+Transitions (label format: input, pop $\to$ push):
+
+Start branch:
+\[
+q_0 \xrightarrow{\epsilon, Z_0\to Z_0} q_1,
+\qquad
+q_0 \xrightarrow{\epsilon, Z_0\to Z_0} q_4.
+\]
+
+Branch 1 (check $i=j$):
+\[
+\begin{aligned}
+&q_1 \xrightarrow{a, Z_0\to AZ_0} q_1,
+\quad q_1 \xrightarrow{a, A\to AA} q_1,\\
+&q_1 \xrightarrow{b, A\to \epsilon} q_2,
+\quad q_2 \xrightarrow{b, A\to \epsilon} q_2,\\
+&q_1 \xrightarrow{\epsilon, Z_0\to Z_0} q_3,
+\quad q_2 \xrightarrow{\epsilon, Z_0\to Z_0} q_3,
+\quad q_2 \xrightarrow{c, Z_0\to Z_0} q_3,\\
+&q_3 \xrightarrow{c, Z_0\to Z_0} q_3,
+\quad q_3 \xrightarrow{\epsilon, Z_0\to Z_0} q_{acc}.
+\end{aligned}
+\]
+
+Branch 2 (check $j=k$):
+\[
+\begin{aligned}
+&q_4 \xrightarrow{a, Z_0\to Z_0} q_4,\\
+&q_4 \xrightarrow{b, Z_0\to BZ_0} q_5,
+\quad q_5 \xrightarrow{b, B\to BB} q_5,\\
+&q_5 \xrightarrow{c, B\to \epsilon} q_6,
+\quad q_6 \xrightarrow{c, B\to \epsilon} q_6,\\
+&q_4 \xrightarrow{\epsilon, Z_0\to Z_0} q_{acc},
+\quad q_6 \xrightarrow{\epsilon, Z_0\to Z_0} q_{acc}.
+\end{aligned}
+\]
+
+\medskip
+\textbf{(c) Accepting computation branches.}
+
+Configuration notation: $(\text{state},\ \text{remaining input},\ \text{stack})$.
+
+For input $aabbc$ (accepted via branch $i=j$):
+\[
+\begin{aligned}
+&(q_0,aabbc,Z_0)\vdash(q_1,aabbc,Z_0)\vdash(q_1,abbc,AZ_0)\vdash(q_1,bbc,AAZ_0)\\
+&\vdash(q_2,bc,AZ_0)\vdash(q_2,c,Z_0)\vdash(q_3,c,Z_0)\vdash(q_3,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
+\end{aligned}
+\]
+
+For input $abbcc$ (accepted via branch $j=k$):
+\[
+\begin{aligned}
+&(q_0,abbcc,Z_0)\vdash(q_4,abbcc,Z_0)\vdash(q_4,bbcc,Z_0)\vdash(q_5,bcc,BZ_0)\\
+&\vdash(q_5,cc,BBZ_0)\vdash(q_6,c,BZ_0)\vdash(q_6,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
+\end{aligned}
+\]
+
+\medskip
+\textbf{(d) CFG--PDA correspondence (handling the “or”).}
+
+Both constructions implement the logical ``or'' by splitting into two alternatives:
+
+In the CFG, the start variable has two productions $S\to S_1\mid S_2$, where $S_1$ enforces $i=j$ and $S_2$ enforces $j=k$.
+
+In the PDA, the start state nondeterministically branches to two sub-machines: one branch matches $a$'s with $b$'s (then allows any number of $c$'s), and the other branch matches $b$'s with $c$'s (after any number of initial $a$'s). A string is accepted if either branch reaches $q_{acc}$.
 
 \newpage\noindent
 \textbf{Question 3} 
