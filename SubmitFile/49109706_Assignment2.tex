@@ -211,7 +211,129 @@ In the PDA, the start state nondeterministically branches to two sub-machines: o
 \newpage\noindent
 \textbf{Question 3} 
 
-% Your answer to Question 3 goes here
+\textbf{(a) TM that copies input $w\in\{0,1\}^*$ to $w\#w$.}
+
+\textit{High-level algorithm (English description).}
+
+1. Scan from the left to find the first unmarked symbol in the original block.
+
+2. If the symbol is $0$, mark it as $X$; if it is $1$, mark it as $Y$.
+
+3. Move right to the separator area. If `\#' does not exist yet, create it at the first blank.
+
+4. Continue right to the end of the current copied block and append the remembered bit ($0$ or $1$).
+
+5. Move back to the left end and repeat.
+
+6. When no unmarked symbol remains before `\#', restore all marks ($X\to 0$, $Y\to 1$), then accept.
+
+Tape alphabet:
+\[
+\Gamma=\{0,1,\#,X,Y,\square\},
+\]
+where $\square$ is blank.
+
+\textit{State diagram (given as transition list).}
+
+States:
+\[
+Q=\{q_0,q_{h0},q_{h1},q_{e0},q_{e1},q_w,q_L,q_{rL},q_{rR},q_{acc}\}.
+\]
+
+Meaning:
+$q_0$ = find next unmarked symbol;
+$q_{h0},q_{h1}$ = go right to `\#' (or create it) carrying remembered bit;
+$q_{e0},q_{e1}$ = go to end of copied part;
+$q_w$ = write carried bit;
+$q_L$ = return to left end;
+$q_{rL},q_{rR}$ = restore marks;
+$q_{acc}$ = accept.
+
+Transitions (format $\delta(q,a)=(p,b,D)$):
+
+From $q_0$:
+\[
+\begin{aligned}
+&\delta(q_0,X)=(q_0,X,R),\quad \delta(q_0,Y)=(q_0,Y,R),\\
+&\delta(q_0,0)=(q_{h0},X,R),\quad \delta(q_0,1)=(q_{h1},Y,R),\\
+&\delta(q_0,\#)=(q_{rL},\#,L).
+\end{aligned}
+\]
+
+Carry $0$ to separator:
+\[
+\delta(q_{h0},0)=(q_{h0},0,R),\ \delta(q_{h0},1)=(q_{h0},1,R),\ \delta(q_{h0},X)=(q_{h0},X,R),\ \delta(q_{h0},Y)=(q_{h0},Y,R),
+\]
+\[
+\delta(q_{h0},\#)=(q_{e0},\#,R),\quad \delta(q_{h0},\square)=(q_{e0},\#,R).
+\]
+
+Carry $1$ to separator:
+\[
+\delta(q_{h1},0)=(q_{h1},0,R),\ \delta(q_{h1},1)=(q_{h1},1,R),\ \delta(q_{h1},X)=(q_{h1},X,R),\ \delta(q_{h1},Y)=(q_{h1},Y,R),
+\]
+\[
+\delta(q_{h1},\#)=(q_{e1},\#,R),\quad \delta(q_{h1},\square)=(q_{e1},\#,R).
+\]
+
+Go to end of copied part and write:
+\[
+\delta(q_{e0},0)=(q_{e0},0,R),\ \delta(q_{e0},1)=(q_{e0},1,R),\ \delta(q_{e0},\square)=(q_w,0,L),
+\]
+\[
+\delta(q_{e1},0)=(q_{e1},0,R),\ \delta(q_{e1},1)=(q_{e1},1,R),\ \delta(q_{e1},\square)=(q_w,1,L).
+\]
+
+Return left to restart:
+\[
+\delta(q_w,0)=(q_w,0,L),\ \delta(q_w,1)=(q_w,1,L),\ \delta(q_w,\#)=(q_L,\#,L),
+\]
+\[
+\delta(q_L,0)=(q_L,0,L),\ \delta(q_L,1)=(q_L,1,L),\ \delta(q_L,X)=(q_L,X,L),\ \delta(q_L,Y)=(q_L,Y,L),
+\]
+\[
+\delta(q_L,\square)=(q_0,\square,R).
+\]
+
+Restore and accept:
+\[
+\delta(q_{rL},X)=(q_{rL},X,L),\ \delta(q_{rL},Y)=(q_{rL},Y,L),\ \delta(q_{rL},0)=(q_{rL},0,L),\ \delta(q_{rL},1)=(q_{rL},1,L),
+\]
+\[
+\delta(q_{rL},\square)=(q_{rR},\square,R),
+\]
+\[
+\delta(q_{rR},X)=(q_{rR},0,R),\ \delta(q_{rR},Y)=(q_{rR},1,R),\ \delta(q_{rR},0)=(q_{rR},0,R),\ \delta(q_{rR},1)=(q_{rR},1,R),
+\]
+\[
+\delta(q_{rR},\#)=(q_{acc},\#,R).
+\]
+
+When halted in $q_{acc}$, tape contains $w\#w$.
+
+\medskip
+\textbf{(b) Configuration sequence for input $w=1011$.}
+
+Use lecture-style IDs with state inserted before the scanned symbol.
+
+\[
+\begin{aligned}
+&q_0\,1011 \\
+&\vdash^*\ q_0\,YXYY\#1011 \\
+&\vdash\ q_{rL}\,YXYY\#1011 \\
+&\vdash^*\ q_{rR}\,YXYY\#1011 \\
+&\vdash^*\ q_{rR}\,1011\#1011 \\
+&\vdash\ q_{acc}\,1011\#1011.
+\end{aligned}
+\]
+
+Expanded phase view (one accepting branch):
+\[
+\begin{aligned}
+&q_0\,1011 \vdash^* q_0\,Y011\#1 \vdash^* q_0\,YX11\#10 \\
+&\vdash^* q_0\,YXY1\#101 \vdash^* q_0\,YXYY\#1011 \vdash^* q_{acc}\,1011\#1011.
+\end{aligned}
+\]
 
 \newpage\noindent
 \textbf{Question 4} 
