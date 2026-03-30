@@ -44,9 +44,64 @@ Note: Please enter the name, student ID number and student email to reflect your
 %% ENTER YOUR ANSWERS BELOW %%
 %=============================
 \bigskip\noindent
-\textbf{Question 1} 
+\textbf{Question 1} (Context-Free Grammars)
 
-% Your answer to Question 1 goes here
+Let
+\[
+L = \{a^m b^n \mid m,n \ge 0,\ m \ne n\}.
+\]
+
+\textbf{(a) A CFG for $L$.}
+
+Split $L$ into
+\[
+L_> = \{a^m b^n \mid m>n\}, \qquad
+L_< = \{a^m b^n \mid m<n\},
+\]
+so $L=L_>\cup L_<$. A grammar generating this is:
+\[
+\begin{aligned}
+S &\to A \mid B\\
+A &\to aAb \mid aA \mid a\\
+B &\to aBb \mid Bb \mid b
+\end{aligned}
+\]
+
+Here, $A$ generates exactly the strings with more $a$'s than $b$'s, and $B$ generates exactly the strings with more $b$'s than $a$'s.
+
+\medskip
+\textbf{(b) Derivation of $aaab$.}
+
+Using the grammar above:
+\[
+S \Rightarrow A \Rightarrow aA \Rightarrow aaAb \Rightarrow aaab.
+\]
+
+\medskip
+\textbf{(c) Show $G'$ is ambiguous.}
+
+Given
+\[
+S \to aS \mid Sb \mid ab,
+\]
+consider the string $aabb$. It has two distinct derivations (hence two distinct parse trees):
+
+\[
+\begin{aligned}
+\text{Derivation 1: } &S \Rightarrow aS \Rightarrow aSb \Rightarrow aabb \\
+\text{Derivation 2: } &S \Rightarrow Sb \Rightarrow aSb \Rightarrow aabb
+\end{aligned}
+\]
+
+These correspond to different root expansions: in one parse tree the root uses $S\to aS$, while in the other it uses $S\to Sb$.
+
+\medskip
+\textbf{(d) Describe $L(G')$ in set-builder form.}
+
+Starting from $ab$, rule $S\to aS$ adds one $a$ on the left, and rule $S\to Sb$ adds one $b$ on the right. Therefore,
+\[
+L(G') = \{a^i b^j \mid i\ge 1,\ j\ge 1\} = a^+b^+.
+\]
 
 \newpage\noindent
 \textbf{Question 2}
