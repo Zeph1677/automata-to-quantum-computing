@@ -338,7 +338,55 @@ Expanded phase view (one accepting branch):
 \newpage\noindent
 \textbf{Question 4} 
 
-% Your answer to Question 4 goes here
+\textbf{(a) Prove: $L$ is Turing-decidable iff both $L$ and $\overline{L}$ are Turing-recognizable.}
+
+\textbf{($\Rightarrow$)} Assume $L$ is decidable. Then there exists a decider $D$ such that for every input $w$, $D$ halts and:
+\[
+w\in L \Rightarrow D\text{ accepts},\qquad w\notin L \Rightarrow D\text{ rejects}.
+\]
+Now:
+
+1. $D$ itself is a recognizer for $L$ (because it accepts exactly strings in $L$).
+
+2. Construct machine $D'$ by swapping accept/reject outcomes of $D$. Since $D$ always halts, $D'$ always halts and accepts exactly strings in $\overline{L}$. Hence $\overline{L}$ is recognizable.
+
+So both $L$ and $\overline{L}$ are Turing-recognizable.
+
+\medskip
+\textbf{($\Leftarrow$)} Assume both $L$ and $\overline{L}$ are recognizable. Let:
+
+1. $M_1$ recognize $L$.
+
+2. $M_2$ recognize $\overline{L}$.
+
+Build decider $D$ for $L$ by dovetailing (parallel simulation): on input $w$, simulate one step of $M_1(w)$, then one step of $M_2(w)$, alternating forever until one accepts.
+
+If $M_1$ accepts first, $D$ accepts. If $M_2$ accepts first, $D$ rejects.
+
+Why does $D$ halt on every input? For each $w$, either $w\in L$ or $w\in\overline{L}$.
+
+1. If $w\in L$, then by definition of recognizer, $M_1$ must eventually accept.
+
+2. If $w\in\overline{L}$, then $M_2$ must eventually accept.
+
+So one of the two machines accepts in finite time, and $D$ halts with the correct answer. Therefore $L$ is decidable.
+
+Combining both directions, we conclude:
+\[
+L\text{ is decidable }\iff L\text{ and }\overline{L}\text{ are recognizable.}
+\]
+
+\medskip
+\textbf{(b) Use (a) to prove $\overline{A_{TM}}$ is not Turing-recognizable.}
+
+Recall $A_{TM}=\{\langle M,w\rangle\mid M\text{ accepts }w\}$ is Turing-recognizable but not decidable.
+
+Suppose, for contradiction, that $\overline{A_{TM}}$ were also Turing-recognizable. Then both $A_{TM}$ and $\overline{A_{TM}}$ would be recognizable. By part (a), this would imply $A_{TM}$ is decidable.
+
+But this contradicts the known result that $A_{TM}$ is undecidable. Therefore the assumption is false, and
+\[
+\overline{A_{TM}}\text{ is not Turing-recognizable.}
+\]
 
 \newpage\noindent
 \textbf{Question 5} 
