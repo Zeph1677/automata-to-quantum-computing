@@ -391,12 +391,92 @@ But this contradicts the known result that $A_{TM}$ is undecidable. Therefore th
 \newpage\noindent
 \textbf{Question 5} 
 
-% Your answer to Question 5 goes here
+\textbf{(a) Rule: next state is 1 iff exactly one of (left, centre, right) is 1.}
 
-\newpage\noindent
-\textbf{Question 6} 
+The neighborhoods with exactly one 1 are: $100,010,001$.
 
-% Your answer to Question 6 goes here
+So the full rule table is:
+\[
+\begin{array}{c|cccccccc}
+\text{Neighborhood} & 111 & 110 & 101 & 100 & 011 & 010 & 001 & 000 \\\hline
+\text{Next state} & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 0
+\end{array}
+\]
+
+Reading bits from $111$ to $000$, we get binary $00010110_2$, hence Wolfram rule number:
+\[
+22.
+\]
+
+\medskip
+\textbf{(b) Determine the rule number from the given space-time diagram.}
+
+Using boundary value $0$, infer outputs from observed transitions:
+
+From $t=0\to 1$:
+\[
+001\mapsto 1,\ 011\mapsto 1,\ 110\mapsto 0,\ 101\mapsto 0,\ 010\mapsto 1,\ 100\mapsto 1.
+\]
+
+From $t=1\to 2$:
+\[
+111\mapsto 0 \quad (and confirms previous entries).
+\]
+
+From $t=2\to 3$:
+\[
+000\mapsto 0.
+\]
+
+Therefore, in standard order $111,110,101,100,011,010,001,000$, the output bits are:
+\[
+0,0,0,1,1,1,1,0,
+\]
+which is binary $00011110_2=30$.
+
+So the Wolfram rule number is:
+\[
+\boxed{30}.
+\]
+
+\medskip
+\textbf{(c) Fixed points of Rule 90 on a 6-cell ring.}
+
+Rule 90 is
+\[
+x_i' = x_{i-1}\oplus x_{i+1}.
+\]
+For a fixed point, $x_i'=x_i$, so
+\[
+x_i = x_{i-1}\oplus x_{i+1}
+\quad (i\ \text{mod }6).
+\]
+Over $\mathbb{F}_2$, this is $x_{i+1}=x_i\oplus x_{i-1}$. Let $x_1=a$, $x_2=b$.
+Then
+\[
+x_3=a\oplus b,\quad x_4=a,\quad x_5=b,\quad x_6=a\oplus b.
+\]
+Hence every fixed point has form
+\[
+(a,b,a\oplus b,a,b,a\oplus b),\quad a,b\in\{0,1\}.
+\]
+So all fixed points are exactly:
+\[
+000000,\ 011011,\ 101101,\ 110110.
+\]
+
+Completeness: the recurrence is determined by free choices of $(a,b)$ only, giving exactly $2^2=4$ solutions, listed above.
+
+\medskip
+\textbf{(d) Why Rule 110 implies undecidability of ``will a designated cell ever become 1?''}
+
+Rule 110 is Turing-complete, so for any Turing machine $M$ and input $w$, we can encode a Rule 110 initial configuration $C(M,w)$ that simulates $M$ on $w$.
+
+Choose a designated cell/event that acts as a halting signal in the simulation (becomes 1 iff the simulated machine halts).
+
+If there were an algorithm deciding, for arbitrary Rule 110 initial configuration, whether that designated cell ever becomes 1, then we could decide whether $M$ halts on $w$.
+
+That would decide the Halting Problem, which is impossible. Therefore no such algorithm exists.
 
 \newpage\noindent
 \textbf{Appendix/References} (Include references and usage of Generative AI on the last page)
