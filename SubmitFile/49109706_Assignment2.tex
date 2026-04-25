@@ -139,77 +139,83 @@ Here $S_1$ generates the case $i=j$, and $S_2$ generates the case $j=k$.
 
 Use a nondeterministic PDA that branches at the start.
 
-States: $q_0$ (start), $q_1,q_2,q_3$ for branch $i=j$, $q_4,q_5,q_6$ for branch $j=k$, and $q_{acc}$.
+States: $q_0$ (start), $q_1,q_2,q_3$ for branch $i=j$, $q_4,q_5,q_6$ for branch $j=k$, and $q_{accept}$.
 
-Stack alphabet: $\Gamma=\{Z_0,A,B\}$ (with bottom symbol $Z_0$). Input alphabet: $\Sigma=\{a,b,c\}$.
+Stack alphabet: $\Gamma=\{\$,A,B\}$ (with bottom symbol $\$$). Input alphabet: $\Sigma=\{a,b,c\}$.
 
 Transitions (label format: input, pop $\to$ push):
 
 Start branch:
 \[
-q_0 \xrightarrow{\epsilon, Z_0\to Z_0} q_1,
+q_0 \xrightarrow{\epsilon, \$\to \$} q_1,
 \qquad
-q_0 \xrightarrow{\epsilon, Z_0\to Z_0} q_4.
+q_0 \xrightarrow{\epsilon, \$\to \$} q_4.
 \]
 
 Branch 1 (check $i=j$):
 \[
 \begin{aligned}
-&q_1 \xrightarrow{a, Z_0\to AZ_0} q_1,
+&q_1 \xrightarrow{a, \$\to A\$} q_1,
 \quad q_1 \xrightarrow{a, A\to AA} q_1,\\
 &q_1 \xrightarrow{b, A\to \epsilon} q_2,
 \quad q_2 \xrightarrow{b, A\to \epsilon} q_2,\\
-&q_1 \xrightarrow{\epsilon, Z_0\to Z_0} q_3,
-\quad q_2 \xrightarrow{\epsilon, Z_0\to Z_0} q_3,
-\quad q_2 \xrightarrow{c, Z_0\to Z_0} q_3,\\
-&q_3 \xrightarrow{c, Z_0\to Z_0} q_3,
-\quad q_3 \xrightarrow{\epsilon, Z_0\to Z_0} q_{acc}.
+&q_1 \xrightarrow{\epsilon, \$\to \$} q_3,
+\quad q_2 \xrightarrow{\epsilon, \$\to \$} q_3,
+\quad q_2 \xrightarrow{c, \$\to \$} q_3,\\
+&q_3 \xrightarrow{c, \$\to \$} q_3,
+\quad q_3 \xrightarrow{\epsilon, \$\to \$} q_{accept}.
 \end{aligned}
 \]
 
 Branch 2 (check $j=k$):
 \[
 \begin{aligned}
-&q_4 \xrightarrow{a, Z_0\to Z_0} q_4,\\
-&q_4 \xrightarrow{b, Z_0\to BZ_0} q_5,
+&q_4 \xrightarrow{a, \$\to \$} q_4,\\
+&q_4 \xrightarrow{b, \$\to B\$} q_5,
 \quad q_5 \xrightarrow{b, B\to BB} q_5,\\
 &q_5 \xrightarrow{c, B\to \epsilon} q_6,
 \quad q_6 \xrightarrow{c, B\to \epsilon} q_6,\\
-&q_4 \xrightarrow{\epsilon, Z_0\to Z_0} q_{acc},
-\quad q_6 \xrightarrow{\epsilon, Z_0\to Z_0} q_{acc}.
+&q_4 \xrightarrow{\epsilon, \$\to \$} q_{accept},
+\quad q_6 \xrightarrow{\epsilon, \$\to \$} q_{accept}.
 \end{aligned}
 \]
 
-% \begin{center}
-% \begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
-% \node[state, initial] (q0) {$q_0$};
-% \node[state, above left=of q0] (q1) {$q_1$};
-% \node[state, right=38mm of q1] (q2) {$q_2$};
-% \node[state, right=of q2] (q3) {$q_3$};
-% \node[state, below left=19mm and 8mm of q0] (q4) {$q_4$};
-% \node[state, right=38mm of q4] (q5) {$q_5$};
-% \node[state, right=of q5] (q6) {$q_6$};
-% \node[state, accepting, below=18mm of q3] (qacc) {$q_{acc}$};
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
+\node[state, initial] (q0) {$q_0$};
+\node[state, above left=of q0] (q1) {$q_1$};
+\node[state, right=38mm of q1] (q2) {$q_2$};
+\node[state, right=of q2] (q3) {$q_3$};
+\node[state, below left=19mm and 8mm of q0] (q4) {$q_4$};
+\node[state, right=38mm of q4] (q5) {$q_5$};
+\node[state, right=of q5] (q6) {$q_6$};
+\node[state, accepting, below=18mm of q3] (qaccept) {$q_{accept}$};
 
-% \path[->]
-% 	(q0) edge[bend left=16] node[left] {$\epsilon, Z_0\to Z_0$} (q1)
-% 	(q0) edge[bend right=18] node[left] {$\epsilon, Z_0\to Z_0$} (q4)
-% 	(q1) edge[loop above] node {\shortstack{$a$, Z$_0\to$AZ$_0$\\$a$, A$\to$AA}} ()
-% 	(q1) edge[bend left=14] node[above] {$b, A\to \epsilon$} (q2)
-% 	(q1) edge[bend right=12] node[left] {$\epsilon, Z_0\to Z_0$} (q3)
-% 	(q2) edge[loop above] node {$b, A\to \epsilon$} ()
-% 	(q2) edge[bend left=14] node[above] {\shortstack{$\epsilon$, Z$_0\to$Z$_0$\\$c$, Z$_0\to$Z$_0$}} (q3)
-% 	(q3) edge[loop above] node {$c, Z_0\to Z_0$} ()
-% 	(q3) edge[bend left=14] node[right] {$\epsilon, Z_0\to Z_0$} (qacc)
-% 	(q4) edge[loop below] node {$a, Z_0\to Z_0$} ()
-% 	(q4) edge[bend left=14] node[above] {$b, Z_0\to BZ_0$} (q5)
-% 	(q4) edge[bend right=20] node[left] {$\epsilon, Z_0\to Z_0$} (qacc)
-% 	(q5) edge[loop above] node {$b, B\to BB$} ()
-% 	(q5) edge[bend left=14] node[above] {$c, B\to \epsilon$} (q6)
-% 	(q6) edge[loop below] node {$c, B\to \epsilon$} ()
-% 	(q6) edge[bend left=14] node[right] {$\epsilon, Z_0\to Z_0$} (qacc);
-% \end{tikzpicture}
-% \end{center}
+\path[->]
+	(q0) edge[bend left=16] node[left] {$\epsilon, \epsilon \to \$$} (q1)
+	(q0) edge[bend right=18] node[left] {$\epsilon, \epsilon \to \$$} (q4)
+	
+    (q1) edge[loop above] node {\shortstack{$a, \epsilon \to a $}} ()
+	(q1) edge[bend left=14] node[above] {$b, A\to \epsilon$} (q2)
+	(q1) edge[bend right=12] node[left] {$\epsilon, \$\to \$$} (q3)
+	
+    (q2) edge[loop above] node {$b, A\to \epsilon$} ()
+	(q2) edge[bend left=14] node[above] {\shortstack{$\epsilon, \$\to\$$}} (q3)
+
+	(q3) edge[loop above] node {$c, \epsilon \to \epsilon$} ()
+	(q3) edge[bend left=14] node[right] {$\epsilon, \epsilon \to \epsilon $} (qaccept)
+	
+    (q4) edge[loop below] node {$a, \epsilon \to \epsilon $} ()
+	(q4) edge[bend left=14] node[above] {$b, \epsilon \to B $} (q5)
+	(q4) edge[bend right=20] node[left] {$\epsilon, \$\to \epsilon $} (qaccept)
+	
+    (q5) edge[loop above] node {$b, \epsilon \to B$} ()
+	(q5) edge[bend left=14] node[above] {$c, B\to \epsilon$} (q6)
+	
+    (q6) edge[loop below] node {$c, B\to \epsilon$} ()
+	(q6) edge[bend left=14] node[right] {$\epsilon, \$ \to \epsilon $} (qaccept);
+\end{tikzpicture}
+\end{center}
 
 \medskip
 \textbf{(c) Accepting computation branches.}
@@ -219,16 +225,16 @@ Configuration notation: $(\text{state},\ \text{remaining input},\ \text{stack})$
 For input $aabbc$ (accepted via branch $i=j$):
 \[
 \begin{aligned}
-&(q_0,aabbc,Z_0)\vdash(q_1,aabbc,Z_0)\vdash(q_1,abbc,AZ_0)\vdash(q_1,bbc,AAZ_0)\\
-&\vdash(q_2,bc,AZ_0)\vdash(q_2,c,Z_0)\vdash(q_3,c,Z_0)\vdash(q_3,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
+&(q_0,aabbc,\$)\vdash(q_1,aabbc,\$)\vdash(q_1,abbc,A\$)\vdash(q_1,bbc,AA\$)\\
+&\vdash(q_2,bc,A\$)\vdash(q_2,c,\$)\vdash(q_3,c,\$)\vdash(q_3,\epsilon,\$)\vdash(q_{accept},\epsilon,\$).
 \end{aligned}
 \]
 
 For input $abbcc$ (accepted via branch $j=k$):
 \[
 \begin{aligned}
-&(q_0,abbcc,Z_0)\vdash(q_4,abbcc,Z_0)\vdash(q_4,bbcc,Z_0)\vdash(q_5,bcc,BZ_0)\\
-&\vdash(q_5,cc,BBZ_0)\vdash(q_6,c,BZ_0)\vdash(q_6,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
+&(q_0,abbcc,\$)\vdash(q_4,abbcc,\$)\vdash(q_4,bbcc,\$)\vdash(q_5,bcc,B\$)\\
+&\vdash(q_5,cc,BB\$)\vdash(q_6,c,B\$)\vdash(q_6,\epsilon,\$)\vdash(q_{accept},\epsilon,\$).
 \end{aligned}
 \]
 
@@ -239,7 +245,7 @@ Both constructions implement the logical ``or'' by splitting into two alternativ
 
 In the CFG, the start variable has two productions $S\to S_1\mid S_2$, where $S_1$ enforces $i=j$ and $S_2$ enforces $j=k$.
 
-In the PDA, the start state nondeterministically branches to two sub-machines: one branch matches $a$'s with $b$'s (then allows any number of $c$'s), and the other branch matches $b$'s with $c$'s (after any number of initial $a$'s). A string is accepted if either branch reaches $q_{acc}$.
+In the PDA, the start state nondeterministically branches to two sub-machines: one branch matches $a$'s with $b$'s (then allows any number of $c$'s), and the other branch matches $b$'s with $c$'s (after any number of initial $a$'s). A string is accepted if either branch reaches $q_{accept}$.
 
 
 \newpage\noindent
@@ -271,7 +277,7 @@ where $\square$ is blank.
 
 States:
 \[
-Q=\{q_0,q_{h0},q_{h1},q_{e0},q_{e1},q_w,q_L,q_{rL},q_{rR},q_{acc}\}.
+Q=\{q_0,q_{h0},q_{h1},q_{e0},q_{e1},q_w,q_L,q_{rL},q_{rR},q_{accept}\}.
 \]
 
 Meaning:
@@ -281,7 +287,7 @@ $q_{e0},q_{e1}$ = go to end of copied part;
 $q_w$ = write carried bit;
 $q_L$ = return to left end;
 $q_{rL},q_{rR}$ = restore marks;
-$q_{acc}$ = accept.
+$q_{accept}$ = accept.
 
 Transitions (format $\delta(q,a)=(p,b,D)$):
 
@@ -340,7 +346,7 @@ Restore and accept:
 \delta(q_{rR},X)=(q_{rR},0,R),\ \delta(q_{rR},Y)=(q_{rR},1,R),\ \delta(q_{rR},0)=(q_{rR},0,R),\ \delta(q_{rR},1)=(q_{rR},1,R),
 \]
 \[
-\delta(q_{rR},\#)=(q_{acc},\#,R).
+\delta(q_{rR},\#)=(q_{accept},\#,R).
 \]
 
 % \begin{center}
@@ -354,7 +360,7 @@ Restore and accept:
 % \node[state, right=of qw] (qL) {$q_L$};
 % \node[state, below=16mm of qh1] (qrL) {$q_{rL}$};
 % \node[state, right=of qrL] (qrR) {$q_{rR}$};
-% \node[state, accepting, right=of qrR] (qacc) {$q_{acc}$};
+% \node[state, accepting, right=of qrR] (qaccept) {$q_{accept}$};
 
 % \path[->]
 % 	(q0) edge[loop above] node {\shortstack{$X/X,R$\\$Y/Y,R$}} ()
@@ -376,11 +382,11 @@ Restore and accept:
 % 	(qrL) edge[loop below] node {\shortstack{$X/X,L$\\$Y/Y,L$\\$0/0,L$\\$1/1,L$}} ()
 % 	(qrL) edge[bend left=12] node[above] {$\square/\square,R$} (qrR)
 % 	(qrR) edge[loop above] node {\shortstack{$X/0,R$\\$Y/1,R$\\$0/0,R$\\$1/1,R$}} ()
-% 	(qrR) edge[bend left=12] node[above] {$\#/\#,R$} (qacc);
+% 	(qrR) edge[bend left=12] node[above] {$\#/\#,R$} (qaccept);
 % \end{tikzpicture}
 % \end{center}
 
-When halted in $q_{acc}$, tape contains $w\#w$.
+When halted in $q_{accept}$, tape contains $w\#w$.
 
 \medskip
 \textbf{(b) Configuration sequence for input $w=1011$.}
@@ -394,7 +400,7 @@ Use lecture-style IDs with state inserted before the scanned symbol.
 &\vdash\ q_{rL}\,YXYY\#1011 \\
 &\vdash^*\ q_{rR}\,YXYY\#1011 \\
 &\vdash^*\ q_{rR}\,1011\#1011 \\
-&\vdash\ q_{acc}\,1011\#1011.
+&\vdash\ q_{accept}\,1011\#1011.
 \end{aligned}
 \]
 
@@ -402,7 +408,7 @@ Expanded phase view (one accepting branch):
 \[
 \begin{aligned}
 &q_0\,1011 \vdash^* q_0\,Y011\#1 \vdash^* q_0\,YX11\#10 \\
-&\vdash^* q_0\,YXY1\#101 \vdash^* q_0\,YXYY\#1011 \vdash^* q_{acc}\,1011\#1011.
+&\vdash^* q_0\,YXY1\#101 \vdash^* q_0\,YXYY\#1011 \vdash^* q_{accept}\,1011\#1011.
 \end{aligned}
 \]
 
