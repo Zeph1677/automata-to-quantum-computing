@@ -147,36 +147,34 @@ Transitions (label format: input, pop $\to$ push):
 
 Start branch:
 \[
-q_0 \xrightarrow{\epsilon, \$\to \$} q_1,
+q_0 \xrightarrow{\epsilon, \epsilon\to \$} q_1,
 \qquad
-q_0 \xrightarrow{\epsilon, \$\to \$} q_4.
+q_0 \xrightarrow{\epsilon, \epsilon\to \$} q_4.
 \]
 
 Branch 1 (check $i=j$):
 \[
 \begin{aligned}
-&q_1 \xrightarrow{a, \$\to A\$} q_1,
-\quad q_1 \xrightarrow{a, A\to AA} q_1,\\
-&q_1 \xrightarrow{b, A\to \epsilon} q_2,
-\quad q_2 \xrightarrow{b, A\to \epsilon} q_2,\\
+&q_1 \xrightarrow{a, \epsilon\to a} q_1,\\
+&q_1 \xrightarrow{b, a\to \epsilon} q_2,
+\quad q_2 \xrightarrow{b, a\to \epsilon} q_2,\\
 &q_1 \xrightarrow{\epsilon, \$\to \$} q_3,
 \quad q_2 \xrightarrow{\epsilon, \$\to \$} q_3,
-\quad q_2 \xrightarrow{c, \$\to \$} q_3,\\
-&q_3 \xrightarrow{c, \$\to \$} q_3,
-\quad q_3 \xrightarrow{\epsilon, \$\to \$} q_{accept}.
+\quad q_3 \xrightarrow{c, \epsilon \to \epsilon} q_3,\\
+&q_3 \xrightarrow{\epsilon, \epsilon\to \epsilon} q_{accept}.
 \end{aligned}
 \]
 
 Branch 2 (check $j=k$):
 \[
 \begin{aligned}
-&q_4 \xrightarrow{a, \$\to \$} q_4,\\
-&q_4 \xrightarrow{b, \$\to B\$} q_5,
-\quad q_5 \xrightarrow{b, B\to BB} q_5,\\
-&q_5 \xrightarrow{c, B\to \epsilon} q_6,
-\quad q_6 \xrightarrow{c, B\to \epsilon} q_6,\\
-&q_4 \xrightarrow{\epsilon, \$\to \$} q_{accept},
-\quad q_6 \xrightarrow{\epsilon, \$\to \$} q_{accept}.
+&q_4 \xrightarrow{a, \epsilon \to \epsilon} q_4,\\
+&q_4 \xrightarrow{b, \epsilon \to b\$} q_5,
+\quad q_5 \xrightarrow{b, \epsilon \to b} q_5,\\
+&q_5 \xrightarrow{c, b\to \epsilon} q_6,
+\quad q_6 \xrightarrow{c, b\to \epsilon} q_6,\\
+&q_4 \xrightarrow{\epsilon, \$\to \epsilon} q_{accept},
+\quad q_6 \xrightarrow{\epsilon, \$\to \epsilon} q_{accept}.
 \end{aligned}
 \]
 
@@ -196,23 +194,23 @@ Branch 2 (check $j=k$):
 	(q0) edge[bend right=18] node[left] {$\epsilon, \epsilon \to \$$} (q4)
 	
     (q1) edge[loop above] node {\shortstack{$a, \epsilon \to a $}} ()
-	(q1) edge[bend left=14] node[above] {$b, A\to \epsilon$} (q2)
+	(q1) edge[bend left=14] node[above] {$b, a\to \epsilon$} (q2)
 	(q1) edge[bend right=12] node[left] {$\epsilon, \$\to \$$} (q3)
 	
-    (q2) edge[loop above] node {$b, A\to \epsilon$} ()
+    (q2) edge[loop above] node {$b, a\to \epsilon$} ()
 	(q2) edge[bend left=14] node[above] {\shortstack{$\epsilon, \$\to\$$}} (q3)
 
 	(q3) edge[loop above] node {$c, \epsilon \to \epsilon$} ()
 	(q3) edge[bend left=14] node[right] {$\epsilon, \epsilon \to \epsilon $} (qaccept)
 	
     (q4) edge[loop below] node {$a, \epsilon \to \epsilon $} ()
-	(q4) edge[bend left=14] node[above] {$b, \epsilon \to B $} (q5)
+	(q4) edge[bend left=14] node[above] {$b, \epsilon \to b $} (q5)
 	(q4) edge[bend right=20] node[left] {$\epsilon, \$\to \epsilon $} (qaccept)
 	
-    (q5) edge[loop above] node {$b, \epsilon \to B$} ()
-	(q5) edge[bend left=14] node[above] {$c, B\to \epsilon$} (q6)
+    (q5) edge[loop above] node {$b, \epsilon \to b$} ()
+	(q5) edge[bend left=14] node[above] {$c, b\to \epsilon$} (q6)
 	
-    (q6) edge[loop below] node {$c, B\to \epsilon$} ()
+    (q6) edge[loop below] node {$c, b\to \epsilon$} ()
 	(q6) edge[bend left=14] node[right] {$\epsilon, \$ \to \epsilon $} (qaccept);
 \end{tikzpicture}
 \end{center}
