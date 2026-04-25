@@ -7,7 +7,7 @@
 \newcommand*\CourseCode{COMP2048} 
 \newcommand*\CourseName{Theory of Computing} 
 \newcommand*\Session{Semester 1, 2026} 
-\newcommand*\Title{Assignment 01}
+\newcommand*\Title{Assignment 02}
 
 \title{\CourseCode\ \CourseName\ (\Session)\\
 \Title }%-- \textbf{Report Template}}
@@ -352,42 +352,42 @@ Restore and accept:
 \delta(q_{rR},\#)=(q_{accept},\#,R).
 \]
 
-\begin{center}
-\begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
-\node[state, initial] (q0) {$q_0$};
-\node[state, above right=of q0] (qh0) {$q_{h0}$};
-\node[state, below right=of q0] (qh1) {$q_{h1}$};
-\node[state, right=of qh0] (qe0) {$q_{e0}$};
-\node[state, right=of qh1] (qe1) {$q_{e1}$};
-\node[state, right=of qe0] (qw) {$q_w$};
-\node[state, right=of qw] (qL) {$q_L$};
-\node[state, below=16mm of qh1] (qrL) {$q_{rL}$};
-\node[state, right=of qrL] (qrR) {$q_{rR}$};
-\node[state, accepting, right=of qrR] (qaccept) {$q_{accept}$};
+% \begin{center}
+% \begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
+% \node[state, initial] (q0) {$q_0$};
+% \node[state, above right=of q0] (qh0) {$q_{h0}$};
+% \node[state, below right=of q0] (qh1) {$q_{h1}$};
+% \node[state, right=of qh0] (qe0) {$q_{e0}$};
+% \node[state, right=of qh1] (qe1) {$q_{e1}$};
+% \node[state, right=of qe0] (qw) {$q_w$};
+% \node[state, right=of qw] (qL) {$q_L$};
+% \node[state, below=16mm of qh1] (qrL) {$q_{rL}$};
+% \node[state, right=of qrL] (qrR) {$q_{rR}$};
+% \node[state, accepting, right=of qrR] (qaccept) {$q_{accept}$};
 
-\path[->]
-	(q0) edge[loop above] node {\shortstack{$X/X,R$\\$Y/Y,R$}} ()
-	(q0) edge[bend left=12] node[above] {$0/X,R$} (qh0)
-	(q0) edge[bend right=12] node[below] {$1/Y,R$} (qh1)
-	(q0) edge[bend left=28] node[left] {$\#/\#,L$} (qrL)
-	(qh0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
-	(qh0) edge[bend left=12] node[above] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe0)
-	(qh1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
-	(qh1) edge[bend left=12] node[below] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe1)
-	(qe0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
-	(qe0) edge[bend left=12] node[above] {$\square/0,L$} (qw)
-	(qe1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
-	(qe1) edge[bend left=12] node[below] {$\square/1,L$} (qw)
-	(qw) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$}} ()
-	(qw) edge[bend left=12] node[above] {$\#/\#,L$} (qL)
-	(qL) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$\\$X/X,L$\\$Y/Y,L$}} ()
-	(qL) edge[bend left=12] node[above] {$\square/\square,R$} (q0)
-	(qrL) edge[loop below] node {\shortstack{$X/X,L$\\$Y/Y,L$\\$0/0,L$\\$1/1,L$}} ()
-	(qrL) edge[bend left=12] node[above] {$\square/\square,R$} (qrR)
-	(qrR) edge[loop above] node {\shortstack{$X/0,R$\\$Y/1,R$\\$0/0,R$\\$1/1,R$}} ()
-	(qrR) edge[bend left=12] node[above] {$\#/\#,R$} (qaccept);
-\end{tikzpicture}
-\end{center}
+% \path[->]
+% 	(q0) edge[loop above] node {\shortstack{$X/X,R$\\$Y/Y,R$}} ()
+% 	(q0) edge[bend left=12] node[above] {$0/X,R$} (qh0)
+% 	(q0) edge[bend right=12] node[below] {$1/Y,R$} (qh1)
+% 	(q0) edge[bend left=28] node[left] {$\#/\#,L$} (qrL)
+% 	(qh0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
+% 	(qh0) edge[bend left=12] node[above] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe0)
+% 	(qh1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
+% 	(qh1) edge[bend left=12] node[below] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe1)
+% 	(qe0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
+% 	(qe0) edge[bend left=12] node[above] {$\square/0,L$} (qw)
+% 	(qe1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
+% 	(qe1) edge[bend left=12] node[below] {$\square/1,L$} (qw)
+% 	(qw) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$}} ()
+% 	(qw) edge[bend left=12] node[above] {$\#/\#,L$} (qL)
+% 	(qL) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$\\$X/X,L$\\$Y/Y,L$}} ()
+% 	(qL) edge[bend left=12] node[above] {$\square/\square,R$} (q0)
+% 	(qrL) edge[loop below] node {\shortstack{$X/X,L$\\$Y/Y,L$\\$0/0,L$\\$1/1,L$}} ()
+% 	(qrL) edge[bend left=12] node[above] {$\square/\square,R$} (qrR)
+% 	(qrR) edge[loop above] node {\shortstack{$X/0,R$\\$Y/1,R$\\$0/0,R$\\$1/1,R$}} ()
+% 	(qrR) edge[bend left=12] node[above] {$\#/\#,R$} (qaccept);
+% \end{tikzpicture}
+% \end{center}
 
 When halted in $q_{accept}$, tape contains $w\#w$.
 
@@ -584,15 +584,15 @@ Yes. Generative AI tools were used in a limited supporting role for this assignm
 \hline
 \textbf{Tool} & \textbf{Use} & \textbf{Prompt(s)} & \textbf{Section} & \textbf{Date} \\
 \hline
-Microsoft Copilot (GPT-5.3-Codex) & Clarity and notation check for my own CFG derivations/proofs; wording polish only. & ``I have drafted Problem 1. Please check notation consistency and suggest clearer wording without changing the mathematical content.'' & problem 1 & 31 Mar 2026 \\
+Microsoft Copilot (GPT-5.3-Codex) & Clarity and notation check for my own CFG derivations/proofs; wording polish only. & ``I have drafted Problem 1. Please check notation consistency and suggest clearer wording without changing the mathematical content.'' & problem 1 & 05 Apr 2026 \\
 \hline
-Microsoft Copilot (GPT-5.3-Codex) & Verification support for CFG/PDA formatting and trace readability after I wrote the solution. & ``Review my Problem 2 answer for formal notation and presentation. Point out unclear steps; do not replace my reasoning.'' & problem 2 & 31 Mar 2026 \\
+Microsoft Copilot (GPT-5.3-Codex) & Verification support for CFG/PDA formatting and trace readability after I wrote the solution. & ``Review my Problem 2 answer for formal notation and presentation. Point out unclear steps; do not replace my reasoning.'' & problem 2 & 16 Apr 2026 \\
 \hline
-Microsoft Copilot (GPT-5.3-Codex) & Language and structure feedback for my TM algorithm and configuration sequence. & ``Check whether my Problem 3 explanation is logically ordered and concise, while keeping my original construction.'' & problem 3 & 31 Mar 2026 \\
+Microsoft Copilot (GPT-5.3-Codex) & Language and structure feedback for my TM algorithm and configuration sequence. & ``Check whether my Problem 3 explanation is logically ordered and concise, while keeping my original construction.'' & problem 3 & 20 Apr 2026 \\
 \hline
-Microsoft Copilot (GPT-5.3-Codex) & Proof-writing refinement (flow and precision) for my own decidability/recognizability argument. & ``I wrote Problem 4. Help me tighten the proof wording and check logical flow only.'' & problem 4 & 31 Mar 2026 \\
+Microsoft Copilot (GPT-5.3-Codex) & Proof-writing refinement (flow and precision) for my own decidability/recognizability argument. & ``I wrote Problem 4. Help me tighten the proof wording and check logical flow only.'' & problem 4 & 20 Apr 2026 \\
 \hline
-Microsoft Copilot (GPT-5.3-Codex) & Cross-check of ECA rule-number calculations and expression clarity after independent work. & ``Please verify my calculations in Problem 5 and suggest wording improvements without introducing new solution steps.'' & problem 5 & 31 Mar 2026 \\
+Microsoft Copilot (GPT-5.3-Codex) & Cross-check of ECA rule-number calculations and expression clarity after independent work. & ``Please verify my calculations in Problem 5 and suggest wording improvements without introducing new solution steps.'' & problem 5 & 26 Apr 2026 \\
 \hline
 \end{tabular}
 \normalsize
