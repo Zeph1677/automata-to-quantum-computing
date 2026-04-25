@@ -15,6 +15,8 @@
 \date{} % keep this blank
 
 \usepackage{graphicx,amssymb,caption,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows.meta}
 %\usepackage{minted} % For including pretty code
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{geometry}
@@ -208,6 +210,37 @@ In the CFG, the start variable has two productions $S\to S_1\mid S_2$, where $S_
 
 In the PDA, the start state nondeterministically branches to two sub-machines: one branch matches $a$'s with $b$'s (then allows any number of $c$'s), and the other branch matches $b$'s with $c$'s (after any number of initial $a$'s). A string is accepted if either branch reaches $q_{acc}$.
 
+% \begin{center}
+% \begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
+% \node[state, initial] (q0) {$q_0$};
+% \node[state, above left=of q0] (q1) {$q_1$};
+% \node[state, right=38mm of q1] (q2) {$q_2$};
+% \node[state, right=of q2] (q3) {$q_3$};
+% \node[state, below left=19mm and 8mm of q0] (q4) {$q_4$};
+% \node[state, right=38mm of q4] (q5) {$q_5$};
+% \node[state, right=of q5] (q6) {$q_6$};
+% \node[state, accepting, below=18mm of q3] (qacc) {$q_{acc}$};
+
+% \path[->]
+% 	(q0) edge[bend left=16] node[left] {$\epsilon, Z_0\to Z_0$} (q1)
+% 	(q0) edge[bend right=18] node[left] {$\epsilon, Z_0\to Z_0$} (q4)
+% 	(q1) edge[loop above] node {\shortstack{$a$, Z$_0\to$AZ$_0$\\$a$, A$\to$AA}} ()
+% 	(q1) edge[bend left=14] node[above] {$b, A\to \epsilon$} (q2)
+% 	(q1) edge[bend right=12] node[left] {$\epsilon, Z_0\to Z_0$} (q3)
+% 	(q2) edge[loop above] node {$b, A\to \epsilon$} ()
+% 	(q2) edge[bend left=14] node[above] {\shortstack{$\epsilon$, Z$_0\to$Z$_0$\\$c$, Z$_0\to$Z$_0$}} (q3)
+% 	(q3) edge[loop above] node {$c, Z_0\to Z_0$} ()
+% 	(q3) edge[bend left=14] node[right] {$\epsilon, Z_0\to Z_0$} (qacc)
+% 	(q4) edge[loop below] node {$a, Z_0\to Z_0$} ()
+% 	(q4) edge[bend left=14] node[above] {$b, Z_0\to BZ_0$} (q5)
+% 	(q4) edge[bend right=20] node[left] {$\epsilon, Z_0\to Z_0$} (qacc)
+% 	(q5) edge[loop above] node {$b, B\to BB$} ()
+% 	(q5) edge[bend left=14] node[above] {$c, B\to \epsilon$} (q6)
+% 	(q6) edge[loop below] node {$c, B\to \epsilon$} ()
+% 	(q6) edge[bend left=14] node[right] {$\epsilon, Z_0\to Z_0$} (qacc);
+% \end{tikzpicture}
+% \end{center}
+
 \newpage\noindent
 \textbf{Problem 3: Turing Machines}
 
@@ -308,6 +341,43 @@ Restore and accept:
 \[
 \delta(q_{rR},\#)=(q_{acc},\#,R).
 \]
+
+% \begin{center}
+% \begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
+% \node[state, initial] (q0) {$q_0$};
+% \node[state, above right=of q0] (qh0) {$q_{h0}$};
+% \node[state, below right=of q0] (qh1) {$q_{h1}$};
+% \node[state, right=of qh0] (qe0) {$q_{e0}$};
+% \node[state, right=of qh1] (qe1) {$q_{e1}$};
+% \node[state, right=of qe0] (qw) {$q_w$};
+% \node[state, right=of qw] (qL) {$q_L$};
+% \node[state, below=16mm of qh1] (qrL) {$q_{rL}$};
+% \node[state, right=of qrL] (qrR) {$q_{rR}$};
+% \node[state, accepting, right=of qrR] (qacc) {$q_{acc}$};
+
+% \path[->]
+% 	(q0) edge[loop above] node {\shortstack{$X/X,R$\\$Y/Y,R$}} ()
+% 	(q0) edge[bend left=12] node[above] {$0/X,R$} (qh0)
+% 	(q0) edge[bend right=12] node[below] {$1/Y,R$} (qh1)
+% 	(q0) edge[bend left=28] node[left] {$\#/\#,L$} (qrL)
+% 	(qh0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
+% 	(qh0) edge[bend left=12] node[above] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe0)
+% 	(qh1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
+% 	(qh1) edge[bend left=12] node[below] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe1)
+% 	(qe0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
+% 	(qe0) edge[bend left=12] node[above] {$\square/0,L$} (qw)
+% 	(qe1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
+% 	(qe1) edge[bend left=12] node[below] {$\square/1,L$} (qw)
+% 	(qw) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$}} ()
+% 	(qw) edge[bend left=12] node[above] {$\#/\#,L$} (qL)
+% 	(qL) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$\\$X/X,L$\\$Y/Y,L$}} ()
+% 	(qL) edge[bend left=12] node[above] {$\square/\square,R$} (q0)
+% 	(qrL) edge[loop below] node {\shortstack{$X/X,L$\\$Y/Y,L$\\$0/0,L$\\$1/1,L$}} ()
+% 	(qrL) edge[bend left=12] node[above] {$\square/\square,R$} (qrR)
+% 	(qrR) edge[loop above] node {\shortstack{$X/0,R$\\$Y/1,R$\\$0/0,R$\\$1/1,R$}} ()
+% 	(qrR) edge[bend left=12] node[above] {$\#/\#,R$} (qacc);
+% \end{tikzpicture}
+% \end{center}
 
 When halted in $q_{acc}$, tape contains $w\#w$.
 
