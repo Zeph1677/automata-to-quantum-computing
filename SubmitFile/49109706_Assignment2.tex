@@ -180,36 +180,6 @@ Branch 2 (check $j=k$):
 \end{aligned}
 \]
 
-\medskip
-\textbf{(c) Accepting computation branches.}
-
-Configuration notation: $(\text{state},\ \text{remaining input},\ \text{stack})$.
-
-For input $aabbc$ (accepted via branch $i=j$):
-\[
-\begin{aligned}
-&(q_0,aabbc,Z_0)\vdash(q_1,aabbc,Z_0)\vdash(q_1,abbc,AZ_0)\vdash(q_1,bbc,AAZ_0)\\
-&\vdash(q_2,bc,AZ_0)\vdash(q_2,c,Z_0)\vdash(q_3,c,Z_0)\vdash(q_3,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
-\end{aligned}
-\]
-
-For input $abbcc$ (accepted via branch $j=k$):
-\[
-\begin{aligned}
-&(q_0,abbcc,Z_0)\vdash(q_4,abbcc,Z_0)\vdash(q_4,bbcc,Z_0)\vdash(q_5,bcc,BZ_0)\\
-&\vdash(q_5,cc,BBZ_0)\vdash(q_6,c,BZ_0)\vdash(q_6,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
-\end{aligned}
-\]
-
-\medskip
-\textbf{(d) CFG--PDA correspondence (handling the “or”).}
-
-Both constructions implement the logical ``or'' by splitting into two alternatives:
-
-In the CFG, the start variable has two productions $S\to S_1\mid S_2$, where $S_1$ enforces $i=j$ and $S_2$ enforces $j=k$.
-
-In the PDA, the start state nondeterministically branches to two sub-machines: one branch matches $a$'s with $b$'s (then allows any number of $c$'s), and the other branch matches $b$'s with $c$'s (after any number of initial $a$'s). A string is accepted if either branch reaches $q_{acc}$.
-
 % \begin{center}
 % \begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
 % \node[state, initial] (q0) {$q_0$};
@@ -240,6 +210,37 @@ In the PDA, the start state nondeterministically branches to two sub-machines: o
 % 	(q6) edge[bend left=14] node[right] {$\epsilon, Z_0\to Z_0$} (qacc);
 % \end{tikzpicture}
 % \end{center}
+
+\medskip
+\textbf{(c) Accepting computation branches.}
+
+Configuration notation: $(\text{state},\ \text{remaining input},\ \text{stack})$.
+
+For input $aabbc$ (accepted via branch $i=j$):
+\[
+\begin{aligned}
+&(q_0,aabbc,Z_0)\vdash(q_1,aabbc,Z_0)\vdash(q_1,abbc,AZ_0)\vdash(q_1,bbc,AAZ_0)\\
+&\vdash(q_2,bc,AZ_0)\vdash(q_2,c,Z_0)\vdash(q_3,c,Z_0)\vdash(q_3,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
+\end{aligned}
+\]
+
+For input $abbcc$ (accepted via branch $j=k$):
+\[
+\begin{aligned}
+&(q_0,abbcc,Z_0)\vdash(q_4,abbcc,Z_0)\vdash(q_4,bbcc,Z_0)\vdash(q_5,bcc,BZ_0)\\
+&\vdash(q_5,cc,BBZ_0)\vdash(q_6,c,BZ_0)\vdash(q_6,\epsilon,Z_0)\vdash(q_{acc},\epsilon,Z_0).
+\end{aligned}
+\]
+
+\medskip
+\textbf{(d) CFG--PDA correspondence (handling the “or”).}
+
+Both constructions implement the logical ``or'' by splitting into two alternatives:
+
+In the CFG, the start variable has two productions $S\to S_1\mid S_2$, where $S_1$ enforces $i=j$ and $S_2$ enforces $j=k$.
+
+In the PDA, the start state nondeterministically branches to two sub-machines: one branch matches $a$'s with $b$'s (then allows any number of $c$'s), and the other branch matches $b$'s with $c$'s (after any number of initial $a$'s). A string is accepted if either branch reaches $q_{acc}$.
+
 
 \newpage\noindent
 \textbf{Problem 3: Turing Machines}
