@@ -19,6 +19,7 @@
 \usetikzlibrary{automata,positioning,arrows.meta}
 \usepackage{xurl}
 \usepackage{array}
+\usepackage{float}
 %\usepackage{minted} % For including pretty code
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{geometry}
@@ -429,12 +430,12 @@ Restore and accept:
 % \end{tikzpicture}
 % \end{center}
 
-\begin{figure}[ht]
+When halted in $q_{accept}$, tape contains $w\#w$.
+
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1\textwidth]{../plot/P3_a.jpg}
 \end{figure}
-
-When halted in $q_{accept}$, tape contains $w\#w$.
 
 \medskip
 \textbf{(b) Configuration sequence for input $w=1011$.}
