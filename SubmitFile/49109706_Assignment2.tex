@@ -263,6 +263,7 @@ In the PDA, the start state nondeterministically branches to two sub-machines: o
 
 1. Because the tape is one-sided, first mark the first cell using special markers.
 If the first symbol is $0$, rewrite it as $U$; if it is $1$, rewrite it as $V$.
+If the input is empty ($\epsilon$), immediately write `\#' and accept.
 
 2. Scan to the right to find the first unprocessed symbol in the original block.
 For ordinary symbols: $0\to X$, $1\to Y$.
@@ -304,7 +305,7 @@ Transitions (format $\delta(q,a)=(p,b,D)$):
 
 Initialization:
 \[
-\delta(q_s,0)=(q_0,U,L),\qquad \delta(q_s,1)=(q_0,V,L).
+\delta(q_s,0)=(q_0,U,L),\qquad \delta(q_s,1)=(q_0,V,L),\qquad \delta(q_s,\square)=(q_{accept},\#,R).
 \]
 
 From $q_0$:
@@ -398,6 +399,7 @@ Restore and accept:
 % \path[->]
 % (qs) edge[bend left=10] node[above] {$0/U,L$} (q0)
 % (qs) edge[bend right=10] node[below] {$1/V,L$} (q0)
+% (qs) edge[bend right=38] node[left] {$\square/\#,R$} (qacc)
 
 % (q0) edge[loop above] node {$X/X,R;\ Y/Y,R;\ P/P,R;\ Q/Q,R$} ()
 % (q0) edge[bend left=10] node[above] {$0/X,R;\ U/P,R$} (qh0)
