@@ -17,6 +17,8 @@
 \usepackage{graphicx,amssymb,caption,amsmath}
 \usepackage{tikz}
 \usetikzlibrary{automata,positioning,arrows.meta}
+\usepackage{xurl}
+\usepackage{array}
 %\usepackage{minted} % For including pretty code
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{geometry}
@@ -317,8 +319,10 @@ From $q_0$:
 
 Carry $0$ to separator:
 \[
-\delta(q_{h0},0)=(q_{h0},0,R),\ \delta(q_{h0},1)=(q_{h0},1,R),\ \delta(q_{h0},X)=(q_{h0},X,R),\ \delta(q_{h0},Y)=(q_{h0},Y,R),
-\ \delta(q_{h0},U)=(q_{h0},U,R),\ \delta(q_{h0},V)=(q_{h0},V,R),\ \delta(q_{h0},P)=(q_{h0},P,R),\ \delta(q_{h0},Q)=(q_{h0},Q,R),
+\begin{aligned}
+&\delta(q_{h0},0)=(q_{h0},0,R),\ \delta(q_{h0},1)=(q_{h0},1,R),\ \delta(q_{h0},X)=(q_{h0},X,R),\ \delta(q_{h0},Y)=(q_{h0},Y,R),\\
+&\delta(q_{h0},U)=(q_{h0},U,R),\ \delta(q_{h0},V)=(q_{h0},V,R),\ \delta(q_{h0},P)=(q_{h0},P,R),\ \delta(q_{h0},Q)=(q_{h0},Q,R).
+\end{aligned}
 \]
 \[
 \delta(q_{h0},\#)=(q_{e0},\#,R),\quad \delta(q_{h0},\square)=(q_{e0},\#,R).
@@ -326,8 +330,10 @@ Carry $0$ to separator:
 
 Carry $1$ to separator:
 \[
-\delta(q_{h1},0)=(q_{h1},0,R),\ \delta(q_{h1},1)=(q_{h1},1,R),\ \delta(q_{h1},X)=(q_{h1},X,R),\ \delta(q_{h1},Y)=(q_{h1},Y,R),
-\ \delta(q_{h1},U)=(q_{h1},U,R),\ \delta(q_{h1},V)=(q_{h1},V,R),\ \delta(q_{h1},P)=(q_{h1},P,R),\ \delta(q_{h1},Q)=(q_{h1},Q,R),
+\begin{aligned}
+&\delta(q_{h1},0)=(q_{h1},0,R),\ \delta(q_{h1},1)=(q_{h1},1,R),\ \delta(q_{h1},X)=(q_{h1},X,R),\ \delta(q_{h1},Y)=(q_{h1},Y,R),\\
+&\delta(q_{h1},U)=(q_{h1},U,R),\ \delta(q_{h1},V)=(q_{h1},V,R),\ \delta(q_{h1},P)=(q_{h1},P,R),\ \delta(q_{h1},Q)=(q_{h1},Q,R).
+\end{aligned}
 \]
 \[
 \delta(q_{h1},\#)=(q_{e1},\#,R),\quad \delta(q_{h1},\square)=(q_{e1},\#,R).
@@ -360,8 +366,10 @@ Restore and accept:
 \delta(q_{rL},U)=(q_{rR},U,R),\ \delta(q_{rL},V)=(q_{rR},V,R),\ \delta(q_{rL},P)=(q_{rR},P,R),\ \delta(q_{rL},Q)=(q_{rR},Q,R),
 \]
 \[
-\delta(q_{rR},X)=(q_{rR},0,R),\ \delta(q_{rR},Y)=(q_{rR},1,R),\ \delta(q_{rR},0)=(q_{rR},0,R),\ \delta(q_{rR},1)=(q_{rR},1,R),
-\ \delta(q_{rR},U)=(q_{rR},0,R),\ \delta(q_{rR},V)=(q_{rR},1,R),\ \delta(q_{rR},P)=(q_{rR},0,R),\ \delta(q_{rR},Q)=(q_{rR},1,R),
+\begin{aligned}
+&\delta(q_{rR},X)=(q_{rR},0,R),\ \delta(q_{rR},Y)=(q_{rR},1,R),\ \delta(q_{rR},0)=(q_{rR},0,R),\ \delta(q_{rR},1)=(q_{rR},1,R),\\
+&\delta(q_{rR},U)=(q_{rR},0,R),\ \delta(q_{rR},V)=(q_{rR},1,R),\ \delta(q_{rR},P)=(q_{rR},0,R),\ \delta(q_{rR},Q)=(q_{rR},1,R).
+\end{aligned}
 \]
 \[
 \delta(q_{rR},\#)=(q_{accept},\#,R).
@@ -427,8 +435,8 @@ When halted in $q_{accept}$, tape contains $w\#w$.
 \medskip
 \textbf{(b) Configuration sequence for input $w=1011$.}
 
-Use lecture-style IDs with state inserted before the scanned symbol.
-As requested in Ed, below are the \textbf{first 15 configurations}.
+Use the standard configuration notation in which the state symbol is written immediately before the scanned tape symbol.
+The following is one accepting computation branch for the input $1011$.
 
 \[
 \begin{aligned}
@@ -604,7 +612,7 @@ Microsoft. (2026). \textit{Copilot} [Large language model]. https://copilot.clou
 
 Sipser, M. (2013). \textit{Introduction to the theory of computation} (3rd ed.). Cengage Learning.
 
-The University of Queensland Library. (2026). \textit{Guide to acknowledging and referencing AI}. https://guides.library.uq.edu.au/referencing/ai
+The University of Queensland Library. (2026). \textit{Guide to acknowledging and referencing AI}. \url{https://guides.library.uq.edu.au/referencing/ai}
 
 Wolfram, S. (2002). \textit{A new kind of science}. Wolfram Media.
 
@@ -615,7 +623,7 @@ Yes. Generative AI tools were used in a limited supporting role for this assignm
 
 \medskip
 \small
-\begin{tabular}{|p{2.5cm}|p{3.8cm}|p{4.1cm}|p{2.3cm}|p{2.0cm}|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.0cm}|}
 \hline
 \textbf{Tool} & \textbf{Use} & \textbf{Prompt(s)} & \textbf{Section} & \textbf{Date} \\
 \hline
