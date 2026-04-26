@@ -325,8 +325,8 @@
         <mxCell id="p3_t_q0_qrL" value="#/#,L" style="text;html=1;align=center;verticalAlign=middle;resizable=0;autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;labelBackgroundColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="210" y="560" width="80" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="p3_t_qh0_loop" value="0/0,R&#xa;1/1,R&#xa;X/X,R&#xa;Y/Y,R&#xa;U/U,R&#xa;V/V,R&#xa;P/P,R&#xa;Q/Q,R" style="text;html=1;align=center;verticalAlign=middle;resizable=0;autosize=1;strokeColor=none;fillColor=none;fontSize=15;fontStyle=1;labelBackgroundColor=#ffffff;" parent="1" vertex="1">
-          <mxGeometry x="395" width="130" height="130" as="geometry" />
+        <mxCell id="p3_t_qh0_loop" value="(0,0,R)&lt;br&gt;1/1,R&lt;br&gt;X/X,R&lt;br&gt;Y/Y,R&lt;br&gt;U/U,R&lt;br&gt;V/V,R&lt;br&gt;P/P,R&lt;br&gt;Q/Q,R" style="text;html=1;align=center;verticalAlign=middle;resizable=0;autosize=1;strokeColor=none;fillColor=none;fontSize=15;fontStyle=1;labelBackgroundColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="425" y="-15" width="70" height="160" as="geometry" />
         </mxCell>
         <mxCell id="p3_t_qh0_qe0" value="#/#,R&#xa;□/#,R" style="text;html=1;align=center;verticalAlign=middle;resizable=0;autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;labelBackgroundColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="520" y="170" width="90" height="50" as="geometry" />
