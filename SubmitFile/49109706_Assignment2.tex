@@ -368,41 +368,59 @@ Restore and accept:
 \]
 
 % \begin{center}
-% \begin{tikzpicture}[>=Stealth, node distance=18mm and 20mm, every state/.style={draw, minimum size=8mm}]
-% \node[state, initial] (q0) {$q_0$};
+% \begin{tikzpicture}[
+% >=Stealth,
+% node distance=16mm and 18mm,
+% every state/.style={draw, minimum size=8mm, inner sep=1.5pt},
+% font=\scriptsize
+% ]
+% \node[state, initial] (qs) {$q_s$};
+% \node[state, right=of qs] (q0) {$q_0$};
 % \node[state, above right=of q0] (qh0) {$q_{h0}$};
 % \node[state, below right=of q0] (qh1) {$q_{h1}$};
 % \node[state, right=of qh0] (qe0) {$q_{e0}$};
 % \node[state, right=of qh1] (qe1) {$q_{e1}$};
-% \node[state, right=of qe0] (qw) {$q_w$};
+% \node[state, right=18mm of qe0] (qw) {$q_w$};
 % \node[state, right=of qw] (qL) {$q_L$};
-% \node[state, below=16mm of qh1] (qrL) {$q_{rL}$};
+% \node[state, below=20mm of qh1] (qrL) {$q_{rL}$};
 % \node[state, right=of qrL] (qrR) {$q_{rR}$};
-% \node[state, accepting, right=of qrR] (qaccept) {$q_{accept}$};
+% \node[state, accepting, right=of qrR] (qacc) {$q_{accept}$};
 
 % \path[->]
-% 	(q0) edge[loop above] node {\shortstack{$X/X,R$\\$Y/Y,R$}} ()
-% 	(q0) edge[bend left=12] node[above] {$0/X,R$} (qh0)
-% 	(q0) edge[bend right=12] node[below] {$1/Y,R$} (qh1)
-% 	(q0) edge[bend left=28] node[left] {$\#/\#,L$} (qrL)
-% 	(qh0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
-% 	(qh0) edge[bend left=12] node[above] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe0)
-% 	(qh1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$\\$X/X,R$\\$Y/Y,R$}} ()
-% 	(qh1) edge[bend left=12] node[below] {\shortstack{$\# /\#,R$\\$\square/\#,R$}} (qe1)
-% 	(qe0) edge[loop above] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
-% 	(qe0) edge[bend left=12] node[above] {$\square/0,L$} (qw)
-% 	(qe1) edge[loop below] node {\shortstack{$0/0,R$\\$1/1,R$}} ()
-% 	(qe1) edge[bend left=12] node[below] {$\square/1,L$} (qw)
-% 	(qw) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$}} ()
-% 	(qw) edge[bend left=12] node[above] {$\#/\#,L$} (qL)
-% 	(qL) edge[loop above] node {\shortstack{$0/0,L$\\$1/1,L$\\$X/X,L$\\$Y/Y,L$}} ()
-% 	(qL) edge[bend left=12] node[above] {$\square/\square,R$} (q0)
-% 	(qrL) edge[loop below] node {\shortstack{$X/X,L$\\$Y/Y,L$\\$0/0,L$\\$1/1,L$}} ()
-% 	(qrL) edge[bend left=12] node[above] {$\square/\square,R$} (qrR)
-% 	(qrR) edge[loop above] node {\shortstack{$X/0,R$\\$Y/1,R$\\$0/0,R$\\$1/1,R$}} ()
-% 	(qrR) edge[bend left=12] node[above] {$\#/\#,R$} (qaccept);
+% (qs) edge[bend left=10] node[above] {$0/U,L$} (q0)
+% (qs) edge[bend right=10] node[below] {$1/V,L$} (q0)
+
+% (q0) edge[loop above] node {$X/X,R;\ Y/Y,R;\ P/P,R;\ Q/Q,R$} ()
+% (q0) edge[bend left=10] node[above] {$0/X,R;\ U/P,R$} (qh0)
+% (q0) edge[bend right=10] node[below] {$1/Y,R;\ V/Q,R$} (qh1)
+% (q0) edge[bend right=24] node[left] {$\#/\#,L$} (qrL)
+
+% (qh0) edge[loop above] node {$0,1,X,Y,U,V,P,Q\,/\,\cdot, R$} ()
+% (qh0) edge[bend left=10] node[above] {$\#/\#,R;\ \square/\#,R$} (qe0)
+
+% (qh1) edge[loop below] node {$0,1,X,Y,U,V,P,Q\,/\,\cdot, R$} ()
+% (qh1) edge[bend right=10] node[below] {$\#/\#,R;\ \square/\#,R$} (qe1)
+
+% (qe0) edge[loop above] node {$0/0,R;\ 1/1,R$} ()
+% (qe0) edge[bend left=12] node[above] {$\square/0,L$} (qw)
+
+% (qe1) edge[loop below] node {$0/0,R;\ 1/1,R$} ()
+% (qe1) edge[bend right=12] node[below] {$\square/1,L$} (qw)
+
+% (qw) edge[loop above] node {$0/0,L;\ 1/1,L$} ()
+% (qw) edge[bend left=12] node[above] {$\#/\#,L$} (qL)
+
+% (qL) edge[loop above] node {$0,1,X,Y,\#\,/\,\cdot, L$} ()
+% (qL) edge[bend left=28] node[above] {$U/U,L;\ V/V,L;\ P/P,L;\ Q/Q,L$} (q0)
+
+% (qrL) edge[loop below] node {$X/X,L;\ Y/Y,L;\ 0/0,L;\ 1/1,L$} ()
+% (qrL) edge[bend left=12] node[above] {$U/U,R;\ V/V,R;\ P/P,R;\ Q/Q,R$} (qrR)
+
+% (qrR) edge[loop below] node {$X/0,R;\ Y/1,R;\ 0/0,R;\ 1/1,R;\ U/0,R;\ V/1,R;\ P/0,R;\ Q/1,R$} ()
+% (qrR) edge[bend left=12] node[above] {$\#/\#,R$} (qacc);
 % \end{tikzpicture}
 % \end{center}
+
 
 When halted in $q_{accept}$, tape contains $w\#w$.
 
