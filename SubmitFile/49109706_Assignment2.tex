@@ -313,8 +313,8 @@ From $q_0$:
 \begin{aligned}
 &\delta(q_0,X)=(q_0,X,R),\quad \delta(q_0,Y)=(q_0,Y,R),\quad
 \delta(q_0,P)=(q_0,P,R),\quad \delta(q_0,Q)=(q_0,Q,R),\\
-&\delta(q_0,0)=(q_{h0},X,R),\quad \delta(q_0,1)=(q_{h1},Y,R),\\
-&\delta(q_0,U)=(q_{h0},P,R),\quad \delta(q_0,V)=(q_{h1},Q,R),\\
+&\delta(q_0,0)=(q_{h0},X,R),\quad \delta(q_0,U)=(q_{h0},P,R),\\
+&\delta(q_0,1)=(q_{h1},Y,R),\quad \delta(q_0,V)=(q_{h1},Q,R),\\
 &\delta(q_0,\#)=(q_{rL},\#,L).
 \end{aligned}
 \]
@@ -362,10 +362,10 @@ Return left to restart:
 
 Restore and accept:
 \[
-\delta(q_{rL},X)=(q_{rL},X,L),\ \delta(q_{rL},Y)=(q_{rL},Y,L),\ \delta(q_{rL},0)=(q_{rL},0,L),\ \delta(q_{rL},1)=(q_{rL},1,L),
+\delta(q_{rL},X)=(q_{rL},X,L),\ \delta(q_{rL},Y)=(q_{rL},Y,L),\ 
 \]
 \[
-\delta(q_{rL},U)=(q_{rR},U,R),\ \delta(q_{rL},V)=(q_{rR},V,R),\ \delta(q_{rL},P)=(q_{rR},P,R),\ \delta(q_{rL},Q)=(q_{rR},Q,R),
+\delta(q_{rL},P)=(q_{rR},0,R),\ \delta(q_{rL},Q)=(q_{rR},1,R),
 \]
 \[
 \begin{aligned}
