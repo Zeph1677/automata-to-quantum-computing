@@ -1,0 +1,45 @@
+COMP2048: Assignment 3
+Semester 1, 2026
+Due Date: 29/05/2026 4:00pm
+Submission Instructions: via Blackboard
+To ensure your work can be graded efficiently and fairly, please follow these requirements
+carefully:
+1. Clarity and Legibility
+• Your solutions must be written clearly and neatly.
+• Be thorough and use proper mathematical notation and show all necessary steps.
+• Illegible work may not be graded.
+• Clearly label each problem (e.g., Problem 1, Problem 2, etc.).
+• Start the answer to each question on a new page.
+• Present your work in a logical and easy-to-follow order.
+2. Scanning Quality
+• Submit a clean, properly scanned document. The scan must be clear and in focus.
+• Pages must be upright (not rotated sideways or upside down).
+• Ensure all pages are included.
+3. Submission Format
+• Upload a single, correctly ordered PDF file to Gradescope (via Blackboard).
+• Verify that each question is correctly assigned to the appropriate page(s) in Grade-
+scope before final submission.
+“AI” Policy: You must acknowledge and reference AI use (e.g., prompts you used). You are
+responsible for the work you submit and must be able to defend and explain it. The teaching
+staff may conduct random interviews to verify understanding. Use these tools to support
+your learning, not to it. We suggest attempting all problems on your own and writing your
+solutionsfirst, andonlythenusingAItoexplorefurther, checkyourunderstanding, ordeepen
+your insights.
+1
+Part I: Complexity Theory Problem Set [5 Points]
+Problem 1. Complexity Theory
+Prove the following (1 point each):
+(a) If A ≤ B and B ∈ P, then A ∈ P.
+p
+(b) If A ≤ B and B ≤ C, then A ≤ C.
+p p p
+(c) If SAT ∈ P, then P = NP.
+(d) If SAT ∈/ P, then P ̸= NP.
+(e) For every regular language A, A ≤ SAT.
+p
+Part II: Quantum Computing Lab (Google Colab) [15 points]
+Access Part II (Quantum Computing Lab) using this link. Before beginning, create your own copy
+to Google Drive by selecting: File → Save a Copy in Drive. Complete all missing sections within
+your copy of the Google Colab notebook.
+https://colab.research.google.com/drive/10XKwgEpVO9sQkC5koF3-nivSiNlY-nnA?usp=sharing
+2
