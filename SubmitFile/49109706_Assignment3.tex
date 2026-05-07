@@ -1,0 +1,102 @@
+\documentclass[10pt,a4paper]{article}
+
+% Your detail and answers are entered after the preamble
+
+%% PREAMBLE: Do not remove any commands %%
+%=========================================
+\newcommand*\CourseCode{COMP2048} 
+\newcommand*\CourseName{Theory of Computing} 
+\newcommand*\Session{Semester 1, 2026} 
+\newcommand*\Title{Assignment 03}
+
+\title{\CourseCode\ \CourseName\ (\Session)\\
+\Title }%-- \textbf{Report Template}}
+\author{}
+\date{} % keep this blank
+
+\usepackage{graphicx,amssymb,caption,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows.meta}
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{float}
+%\usepackage{minted} % For including pretty code
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{geometry}
+\geometry{margin=13mm, bottom=20mm}
+\usepackage{titling}
+\setlength{\droptitle}{-2cm}
+
+\begin{document}
+\maketitle
+\vspace{-30mm}
+
+
+%% ENTER YOUR DETAILS HERE %%
+%=============================
+\section*{Name: Haoyun Jiang% Your name here
+}
+\section*{Student ID: 49109706% Your SID number here
+}
+\section*{Student email: haoyun.jiang@student.uq.edu.au % Your email address
+}
+
+\noindent
+Note: Please enter the name, student ID number and student email to reflect your identity. When submitting to Gradescope, ensure you mark the start of each problem. 
+
+\medskip\hrule
+
+%% ENTER YOUR ANSWERS BELOW %%
+%=============================
+\bigskip\noindent
+\noindent\textbf{Problem 1: Complexity Theory}
+
+\medskip
+\noindent\textbf{(a) If $A \leq_p B$ and $B \in P$, then $A \in P$.}
+
+Let $f$ be a polynomial-time reduction from $A$ to $B$, and let $D_B$ be a polynomial-time decider for $B$. To decide whether an input $x$ is in $A$, compute $f(x)$ and then run $D_B$ on $f(x)$. Because $f$ is computable in polynomial time and $D_B$ also runs in polynomial time, the whole procedure runs in polynomial time. Therefore $A \in P$.
+
+\medskip
+\noindent\textbf{(b) If $A \leq_p B$ and $B \leq_p C$, then $A \leq_p C$.}
+
+Let $f$ be a polynomial-time reduction from $A$ to $B$, and let $g$ be a polynomial-time reduction from $B$ to $C$. Consider the composed function $h(x)=g(f(x))$. Since the composition of two polynomial-time computable functions is still polynomial-time computable, $h$ is a polynomial-time reduction from $A$ to $C$. Thus $A \leq_p C$.
+
+\medskip
+\noindent\textbf{(c) If SAT $\in P$, then $P = NP$.}
+
+SAT is NP-complete, so every language $L \in NP$ satisfies $L \leq_p$ SAT. If SAT were in $P$, then by part (a) every such language $L$ would also be in $P$. Hence $NP \subseteq P$. Since we always have $P \subseteq NP$, it follows that $P = NP$.
+
+\medskip
+\noindent\textbf{(d) If SAT $\notin P$, then $P \neq NP$.}
+
+This is the contrapositive of part (c). If $P = NP$, then SAT would belong to $P$ because SAT is in NP. Therefore, if SAT is not in $P$, it cannot be that $P = NP$. Hence $P \neq NP$.
+
+\medskip
+\noindent\textbf{(e) For every regular language $A$, $A \leq_p$ SAT.}
+
+Every regular language is decidable in linear time, so every regular language lies in $P$. Since $P \subseteq NP$ and SAT is NP-complete, every language in NP has a polynomial-time reduction to SAT. Therefore every regular language $A$ satisfies $A \leq_p$ SAT.
+
+\newpage
+\noindent\textbf{Part II: Quantum Computing Lab}
+
+\medskip
+The quantum computing lab was completed in the assigned Google Colab notebook and submitted according to the course instructions. This written report contains the solution for Part I.
+
+\newpage
+\noindent\textbf{Appendix: AI Acknowledgement and References}
+
+\medskip
+\noindent\textbf{Generative AI acknowledgement}
+
+I used Generative AI only as a supporting tool to check clarity, notation, and LaTeX presentation after drafting my own solutions. I verified the final arguments and remain fully responsible for the submission.
+
+\medskip
+\noindent\textbf{References}
+
+\begin{itemize}
+	\item Sipser, M. \textit{Introduction to the Theory of Computation}, 3rd ed., Cengage Learning, 2013.
+	\item The University of Queensland, COMP2048 lecture notes and tutorial materials, Semester 1, 2026.
+	\item The University of Queensland Library, \textit{Guide to acknowledging and referencing AI}.
+\end{itemize}
+
+\end{document}

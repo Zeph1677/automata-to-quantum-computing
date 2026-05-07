@@ -16,8 +16,16 @@
 rad.json
 #Translation Base-file
 *.g.xlf
-#License-files
-*.bclicense
+#License-file
 *.flf
 #Test results file
 TestResults.xml
+
+SubmitFile/49109706_Assignment3.aux
+SubmitFile/49109706_Assignment3.fdb_latexmk
+SubmitFile/49109706_Assignment3.fls
+SubmitFile/49109706_Assignment3.log
+SubmitFile/49109706_Assignment3.synctex.gz
+SubmitFile/49109706_Assignment3.pdf
+
+SupportFile/
