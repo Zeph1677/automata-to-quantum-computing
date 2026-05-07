@@ -80,7 +80,66 @@ Every regular language is decidable in linear time, so every regular language li
 \noindent\textbf{Part II: Quantum Computing Lab}
 
 \medskip
-The quantum computing lab was completed in the assigned Google Colab notebook and submitted according to the course instructions. This written report contains the solution for Part I.
+\noindent\textbf{Question 1. Uniform generation of all $n$-bit strings}
+
+Using $n$ qubits initialized as $\lvert 0\rangle^{\otimes n}$, apply a Hadamard gate to each qubit:
+\[
+H^{\otimes n}\lvert 0\rangle^{\otimes n}
+=
+\frac{1}{\sqrt{2^n}}\sum_{x\in\{0,1\}^n}\lvert x\rangle.
+\]
+Therefore every bitstring appears with probability $1/2^n$ in the computational basis.
+
+\medskip
+\noindent\textbf{Question 2. Finite-shot verification}
+
+Running the circuit with a finite number of shots gives an empirical histogram that approximates the uniform distribution. As the number of shots increases, the observed frequencies converge to the theoretical probabilities (law of large numbers).
+
+\medskip
+\noindent\textbf{Question 3. Measurement in $X$, $Y$, and $Z$ bases}
+
+In the notebook, basis-change gates were used before measurement (e.g., $H$ for $X$ basis, and $S^\dagger H$ for $Y$ basis). For the prepared state in Question 1, the $X$-basis case is deterministic in the expected way, while the $Y$ and $Z$ basis histograms are not sufficient by themselves to identify the basis: they can look statistically similar in outcome probabilities even though the underlying basis states differ.
+
+\medskip
+\noindent\textbf{Question 4. Oracle implementation for $n=2$}
+
+The oracles were implemented as required:
+\begin{itemize}
+\item Constant oracle $C1$: ancilla unchanged.
+\item Balanced oracle $B5$: parity mapping via CNOTs from each input qubit to ancilla.
+\end{itemize}
+The truth-table checks for inputs $00,01,10,11$ matched the expected outputs with probability 1 in statevector verification.
+
+\medskip
+\noindent\textbf{Question 5. Counting balanced functions}
+
+For $n$ input bits, the number of balanced Boolean functions is
+\[
+\binom{2^n}{2^{n-1}}.
+\]
+For $n=2$, this gives $\binom{4}{2}=6$, consistent with the six balanced truth tables shown in the lab.
+
+\medskip
+\noindent\textbf{Question 6. Deutsch--Jozsa algorithm}
+
+The implemented circuit follows
+\[
+(H^{\otimes n}\otimes I)\,U_f\,(H^{\otimes n}\otimes H)\lvert 0\rangle^{\otimes n}\otimes\lvert 1\rangle.
+\]
+Decision rule used in the notebook:
+\begin{itemize}
+\item Measure all-zero on the first $n$ qubits $\Rightarrow$ classify as \textit{Constant}.
+\item Any nonzero outcome $\Rightarrow$ classify as \textit{Balanced}.
+\end{itemize}
+Repeated simulation confirmed agreement between measured classification and secret oracle label.
+
+\medskip
+\noindent\textbf{Question 7. Classical query complexity}
+
+A deterministic classical algorithm needs $2^{n-1}+1$ oracle queries in the worst case. After seeing the same value on $2^{n-1}$ inputs, both a constant function and a balanced function are still possible; one additional query is required to force a distinction.
+
+\medskip
+The complete executable code, plots, and simulation outputs are included in the submitted notebook file for Part II.
 
 \newpage
 \noindent\textbf{Appendix: AI Acknowledgement and References}
