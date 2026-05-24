@@ -90,17 +90,14 @@ H^{\otimes n}\lvert 0\rangle^{\otimes n}
 \]
 Therefore every bitstring appears with probability $1/2^n$ in the computational basis.
 
-\newpage
 \noindent\textbf{Question 2. Finite-shot verification}
 
 Running the circuit with a finite number of shots gives an empirical histogram that approximates the uniform distribution. As the number of shots increases, the observed frequencies converge to the theoretical probabilities (law of large numbers).
 
-\newpage
 \noindent\textbf{Question 3. Measurement in $X$, $Y$, and $Z$ bases}
 
 In the notebook, basis-change gates were used before measurement (e.g., $H$ for $X$ basis, and $S^\dagger H$ for $Y$ basis). For the prepared state in Question 1, the $X$-basis case is deterministic in the expected way, while the $Y$ and $Z$ basis histograms are not sufficient by themselves to identify the basis: they can look statistically similar in outcome probabilities even though the underlying basis states differ.
 
-\newpage
 \noindent\textbf{Question 4. Oracle implementation for $n=2$}
 
 The oracles were implemented as required:
@@ -110,16 +107,14 @@ The oracles were implemented as required:
 \end{itemize}
 The truth-table checks for inputs $00,01,10,11$ matched the expected outputs with probability 1 in statevector verification.
 
-\newpage
 \noindent\textbf{Question 5. Counting balanced functions}
 
 For $n$ input bits, the number of balanced Boolean functions is
 \[
 \binom{2^n}{2^{n-1}}.
 \]
-For $n=2$, this gives $\binom{4}{2}=6$, consistent with the six balanced truth tables shown in the lab. In the notebook run with \texttt{num\_trials = 300}, the six $4$-bit output patterns appeared with counts $43,49,54,60,45,49$ for $0011,0101,0110,1001,1010,1100$ respectively, compared with an ideal expected count of $300/6 = 50$ each. This provides finite-sample evidence that the random balanced-oracle generator samples the six $n=2$ balanced truth tables roughly uniformly.
+For $n=2$, this gives $\binom{4}{2}=6$, consistent with the six balanced truth tables shown in the lab. In the notebook run with \texttt{num\_trials = 300}, all six $4$-bit output patterns appeared, and their observed frequencies stayed close to the ideal benchmark of $300/6 = 50$ samples per truth table. Together with the histogram and printed frequency table in the notebook, this provides finite-sample evidence that the random balanced-oracle generator samples the six $n=2$ balanced truth tables roughly uniformly.
 
-\newpage
 \noindent\textbf{Question 6. Deutsch--Jozsa algorithm}
 
 The implemented circuit follows
@@ -135,7 +130,6 @@ Decision rule used in the notebook:
 The code now implements this rule directly by checking whether the measured bitstring equals $0^n$, which is more robust than converting characters individually before classification. Repeated simulation confirmed agreement between measured classification and the secret oracle label.
 In this notebook run, I used \texttt{num\_trials = 300} for balanced-oracle sampling evidence and \texttt{shots = 5000} for the Deutsch--Jozsa histogram check.
 
-\newpage
 \noindent\textbf{Question 7. Classical query complexity}
 
 A deterministic classical algorithm needs $2^{n-1}+1$ oracle queries in the worst case. After seeing the same value on $2^{n-1}$ inputs, both a constant function and a balanced function are still possible; one additional query is required to force a distinction.
@@ -144,7 +138,7 @@ A deterministic classical algorithm needs $2^{n-1}+1$ oracle queries in the wors
 The complete executable code, plots, and simulation outputs are included in the submitted notebook file for Part II.
 
 \newpage
-\noindent\textbf{Appendix/References}
+\noindent\textbf{Appendix}
 
 \medskip
 \noindent\textbf{References}
@@ -176,7 +170,7 @@ Microsoft Copilot (GPT-5.3-Codex) & Helped identify and complete missing placeho
 \hline
 Microsoft Copilot (GPT-5.3-Codex) & Assisted in converting notebook outcomes into concise report-style answers for Questions 1--7. & ``Summarize my executed Part II notebook results into concise written answers for each question.'' & Part II write-up & 07 May 2026 \\
 \hline
-Microsoft Copilot (GPT-5.3-Codex) & Formatting support for references and AI acknowledgement section to match prior assignment style. & ``Adjust references and AI acknowledgement format to match Assignment 2 style.'' & Appendix/References & 07 May 2026 \\
+Microsoft Copilot (GPT-5.3-Codex) & Formatting support for references and AI acknowledgement section to match prior assignment style. & ``Adjust references and AI acknowledgement format to match Assignment 2 style.'' & Appendix & 07 May 2026 \\
 \hline
 \end{tabular}
 \normalsize
