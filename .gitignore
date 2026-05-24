@@ -21,7 +21,12 @@ rad.json
 #Test results file
 TestResults.xml
 
-SubmitFile/
-! SubmitFile/49109706_Assignment3.tex
+SubmitFile/49109706*
+SubmitFile/Part_1/*
+SubmitFile/Part_2/*
+
+!SubmitFile/49109706_Assignment3.tex
+!SubmitFile/Part_1/49109706_Assignment3_PartI.tex
+!SubmitFile/Part_2/49109706_Assignment3_PartII.tex
 
 SupportFile/
