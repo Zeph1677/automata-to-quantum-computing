@@ -126,12 +126,13 @@ The implemented circuit follows
 \[
 (H^{\otimes n}\otimes I)\,U_f\,(H^{\otimes n}\otimes H)\lvert 0\rangle^{\otimes n}\otimes\lvert 1\rangle.
 \]
+The random balanced-oracle generator now uses fixed-width $n$-bit encoding for each selected input, so it samples exactly half of the $2^n$ inputs without collisions.
 Decision rule used in the notebook:
 \begin{itemize}
 \item Measure all-zero on the first $n$ qubits $\Rightarrow$ classify as \textit{Constant}.
 \item Any nonzero outcome $\Rightarrow$ classify as \textit{Balanced}.
 \end{itemize}
-Repeated simulation confirmed agreement between measured classification and secret oracle label.
+Repeated simulation confirmed agreement between measured classification and the secret oracle label.
 
 \medskip
 \noindent\textbf{Question 7. Classical query complexity}
