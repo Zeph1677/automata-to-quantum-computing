@@ -1,0 +1,97 @@
+COMP2048: Assignment 2
+Semester 1, 2026
+Due Date: 1/5/2026 4:00pm
+Submission Instructions: via Blackboard
+To ensure your work can be graded efficiently and fairly, please follow these requirements
+carefully:
+1. Clarity and Legibility
+• Your solutions must be written clearly and neatly.
+• Be thorough and use proper mathematical notation and show all necessary steps.
+• Illegible work may not be graded.
+• Clearly label each problem (e.g., Problem 1, Problem 2, etc.).
+• Start the answer to each question on a new page.
+• Present your work in a logical and easy-to-follow order.
+2. Scanning Quality
+• Submit a clean, properly scanned document. The scan must be clear and in focus.
+• Pages must be upright (not rotated sideways or upside down).
+• Ensure all pages are included.
+3. Submission Format
+• Upload a single, correctly ordered PDF file to Gradescope (via Blackboard).
+• Verify that each question is correctly assigned to the appropriate page(s) in Grade-
+scope before final submission.
+“AI” Policy: You must acknowledge and reference AI use (e.g., prompts you used). You are
+responsible for the work you submit and must be able to defend and explain it. The teaching
+staff may conduct random interviews to verify understanding. Use these tools to support
+your learning, not to it. We suggest attempting all problems on your own and writing your
+solutionsfirst, andonlythenusingAItoexplorefurther, checkyourunderstanding, ordeepen
+your insights.
+1
+Problem 1. Context-Free Grammars [4 points]
+Consider the language
+L = {ambn | m,n ≥ 0 and m ̸= n}.
+(a) Construct a context-free grammar G that generates L. [1 point]
+(b) Give a derivation of the string aaab in your grammar, showing each step using ⇒
+notation. [1 point]
+Hint: Consider splitting L into simpler sub-languages.
+Now consider a second grammar G′ over Σ = {a,b} with the rules:
+S → aS | Sb | ab
+(c) Prove that G′ is ambiguous by exhibiting two distinct parse trees for some string in
+L(G′). [1 point]
+(d) Describe L(G′) in set-builder notation. [1 point]
+Problem 2. Pushdown Automata [4 points]
+Consider the language
+L = {aibjck | i,j,k ≥ 0 and (i = j or j = k)}.
+(a) Construct a context-free grammar for L. [1 point]
+(b) ConstructaPDAforL. Giveastatediagramusingthetransitionlabelnotationa,b → c
+(read a, pop b, push c) from lectures. [1 point]
+(c) Trace your PDA on the inputs aabbc and abbcc. For each, show the accepting compu-
+tation branch as a sequence of configurations (state, remaining input, stack contents).
+[1 point]
+(d) Explain the correspondence between your CFG and your PDA: how does each handle
+the “or” in the definition of L? [1 point]
+2
+Problem 3. Turing Machines [4 points]
+(a) Design a Turing machine that copies its input: given an input string w ∈ {0,1}∗ on
+the tape, the machine should halt in the accept state with w#w remaining on the tape.
+First, give a high-level description of the algorithm in English (similar to the one seen in
+lecture). Then implement your algorithm by providing the state diagram and specifying
+the tape alphabet Γ of your machine. [3 points]
+(b) Givethesequenceofconfigurationsthatthismachineenterswhentheinputisw = 1011.
+Use the notation we saw in the lecture for configurations. [1 point]
+Problem 4. Turing-decidability and Turing-recognizability [4 points]
+(a) Prove that a language L is Turing-decidable if and only if both L and its complement
+L are Turing-recognizable.a [3 points]
+(b) Use the result your proved in part (a) to prove that the complement of the Acceptance
+Problem A is not Turing-recognizable. [1 points]
+TM
+aNote that you must prove both directions (if and only if).
+Problem 5. Cellular Automata [4 points]
+An elementary cellular automaton (ECA) consists of a row of cells, each in state 0 or 1.
+At each time step every cell updates simultaneously according to a local rule that maps each
+3-cell neighborhood (left neighbor, cell itself, right neighbor) to a new state. Since there are
+23 = 8 possible neighborhoods, a rule is fully specified by 8 output bits. Reading these bits
+as a binary number from neighborhood 111 (most significant) down to 000 (least significant)
+gives the Wolfram rule number (0–255). Cells outside the grid boundary are treated as 0
+unless stated otherwise.
+(a) Design an ECA rule in which a cell’s next state is 1 if and only if exactly one of the
+three cells in its neighborhood (left, centre, right) is currently 1. Give the complete rule
+table and the Wolfram rule number. [1 point]
+(b) The space-time diagram below shows four consecutive generations of a 9-cell ECA
+(boundary cells are 0). Determine the Wolfram rule number that produced it. Show
+your working. [1 point]
+1 2 3 4 5 6 7 8 9
+t=0 0 1 1 0 1 0 0 1 0
+t=1 1 1 0 0 1 1 1 1 1
+t=2 1 0 1 1 1 0 0 0 0
+t=3 1 0 1 0 0 1 0 0 0
+3
+(c) Rule 90 isdefinedby: thenewstateofacellistheXORofitsleftandrightneighbors(1
+if exactly one of them is 1, 0 otherwise). Suppose 6 cells are arranged in a ring (cell 6’s
+right neighbor is cell 1, and cell 1’s left neighbor is cell 6). Find all configurations that
+are fixed points (unchanged after one time step). Justify that your list is complete. [1
+point]
+(d) Rule 110 has been proven to be Turing-complete: it can simulate any Turing machine.
+Explain why this implies that there is no algorithm which, given an arbitrary initial
+configuration of a Rule 110 automaton, can determine whether a designated cell will
+ever become 1. Relate your argument to the halting problem. [1 point]
+4
