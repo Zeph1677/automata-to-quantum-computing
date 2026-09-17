@@ -1,5 +1,7 @@
 # COMP2048 Assignment 1
 
+> **Archive note:** This assignment was imported into the COMP2048 course archive with its complete original Git history. The source files and submission record below are retained unchanged in purpose.
+
 This repository contains my submission materials for COMP2048 (Theory of Computing), Assignment 1, Semester 1, 2026.
 
 ## Course Information
