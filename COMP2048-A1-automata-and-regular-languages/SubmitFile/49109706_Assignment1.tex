@@ -1,0 +1,712 @@
+\documentclass[10pt,a4paper]{article}
+
+% Your detail and answers are entered after the preamble
+
+%% PREAMBLE: Do not remove any commands %%
+%=========================================
+\newcommand*\CourseCode{COMP2048} 
+\newcommand*\CourseName{Theory of Computing} 
+\newcommand*\Session{Semester 1, 2026} 
+\newcommand*\Title{Assignment 01}
+
+\title{\CourseCode\ \CourseName\ (\Session)\\
+\Title }%-- \textbf{Report Template}}
+\author{}
+\date{} % keep this blank
+
+\usepackage{graphicx,amssymb,caption,amsmath}
+%\usepackage{minted} % For including pretty code
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{geometry}
+\geometry{margin=13mm, bottom=20mm}
+\usepackage{titling}
+\setlength{\droptitle}{-2cm}
+
+\begin{document}
+\maketitle
+\vspace{-30mm}
+
+
+%% ENTER YOUR DETAILS HERE %%
+%=============================
+\section*{Name: Haoyun Jiang% Your name here
+}
+\section*{Student ID: 49109706% Your SID number here
+}
+\section*{Student email: haoyun.jiang@student.uq.edu.au % Your email address
+}
+
+\noindent
+Note: Please enter the name, student ID number and student email to reflect your identity. When submitting to Gradescope, ensure you mark the start of each question. 
+
+\medskip\hrule
+
+%% ENTER YOUR ANSWERS BELOW %%
+%=============================
+\bigskip\noindent
+\textbf{Question 1: DFA construction for divisibility by 3.}
+
+Let
+\[
+L=\{w\in\{0,1\}^*\mid \#_1(w)\equiv 0\pmod 3\},
+\]
+where $\#_1(w)$ denotes the number of $1$'s in $w$.
+
+\medskip
+\noindent\textbf{(a) Construct a DFA for $L$.}
+
+Define a DFA
+\[
+M=(Q,\Sigma,\delta,q_0,F)
+\]
+as follows:
+\[
+Q=\{q_0,q_1,q_2\},\quad \Sigma=\{0,1\},\quad q_0\text{ is the start state},\quad F=\{q_0\}.
+\]
+Interpretation of states:
+\begin{itemize}
+	\item $q_0$: the number of $1$'s read so far is $\equiv 0\pmod 3$;
+	\item $q_1$: the number of $1$'s read so far is $\equiv 1\pmod 3$;
+	\item $q_2$: the number of $1$'s read so far is $\equiv 2\pmod 3$.
+\end{itemize}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.3\textwidth]{../plot/Q1_a.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+
+% This DFA accepts exactly those strings whose number of $1$'s is divisible by $3$.
+% \begin{figure}[ht]
+% \centering
+% \begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
+%   \node[state, initial, accepting] (q0) {$q_0$};
+%   \node[state] (q1) [right=of q0] {$q_1$};
+%   \node[state] (q2) [below=of q1] {$q_2$};
+
+%   \path[->]
+%     (q0) edge [loop above] node {0} ()
+%          edge node {1} (q1)
+%     (q1) edge [loop right] node {0} ()
+%          edge node {1} (q2)
+%     (q2) edge [loop below] node {0} ()
+%          edge [bend left] node {1} (q0);
+% \end{tikzpicture}
+% %\caption{DFA for divisibility by 3}
+% \end{figure}
+
+Transition function:
+\[
+\delta(q_i,0)=q_i\quad (i=0,1,2),
+\]
+since reading $0$ does not change the number of $1$'s, and
+\[
+\delta(q_0,1)=q_1,\quad \delta(q_1,1)=q_2,\quad \delta(q_2,1)=q_0,
+\]
+since each $1$ increases the count by $1$ modulo $3$.
+
+Equivalent transition table:
+\[
+\begin{array}{c|cc}
+\delta & 0 & 1\\\hline
+q_0 & q_0 & q_1\\
+q_1 & q_1 & q_2\\
+q_2 & q_2 & q_0
+\end{array}
+\]
+
+
+\medskip
+\noindent\textit{Correctness (showing $L(M)=L$):}
+
+Invariant: after reading any prefix $x\in\{0,1\}^*$, the automaton is in state $q_r$ where
+\[
+r\equiv \#_1(x)\pmod 3.
+\]
+This is true initially for $x=\varepsilon$ (state $q_0$), preserved by reading $0$ (residue unchanged), and preserved by reading $1$ (residue increases by $1$ modulo $3$).
+
+Now let $w\in\{0,1\}^*$. By the invariant, after reading $w$ the machine is in $q_r$ with
+\[
+r\equiv \#_1(w)\pmod 3.
+\]
+So:
+\begin{itemize}
+\item If $w\in L$, then $\#_1(w)\equiv 0\pmod 3$, hence $r=0$ and the final state is $q_0\in F$, so $M$ accepts $w$.
+\item If $M$ accepts $w$, then the final state is $q_0$, so $r=0$, hence $\#_1(w)\equiv 0\pmod 3$, which means $w\in L$.
+\end{itemize}
+Therefore $L(M)=L$.
+
+\medskip
+\noindent\textbf{(b) Trace on given inputs.}
+
+For each string, we start in $q_0$ and follow transitions symbol by symbol.
+
+\begin{enumerate}
+	\item $w=0110$:
+	\[
+	q_0\xrightarrow{0}q_0\xrightarrow{1}q_1\xrightarrow{1}q_2\xrightarrow{0}q_2.
+	\]
+	Final state is $q_2\notin F$, so \textbf{reject}.
+	(Indeed, $0110$ has $2$ ones, and $2\not\equiv 0\pmod 3$.)
+
+	\item $w=111$:
+	\[
+	q_0\xrightarrow{1}q_1\xrightarrow{1}q_2\xrightarrow{1}q_0.
+	\]
+	Final state is $q_0\in F$, so \textbf{accept}.
+	(It has $3$ ones, and $3\equiv 0\pmod 3$.)
+
+	\item $w=1101$:
+	\[
+	q_0\xrightarrow{1}q_1\xrightarrow{1}q_2\xrightarrow{0}q_2\xrightarrow{1}q_0.
+	\]
+	Final state is $q_0\in F$, so \textbf{accept}.
+	(It has $3$ ones, and $3\equiv 0\pmod 3$.)
+
+	\item $w=\varepsilon$:
+	no symbols are read, so we remain at $q_0$.
+	Since $q_0\in F$, \textbf{accept}.
+	(It has $0$ ones, and $0\equiv 0\pmod 3$.)
+\end{enumerate}
+
+All outcomes are consistent with the definition of $L$.
+
+\medskip
+\noindent\textbf{(c) Generalization to divisibility by an arbitrary integer $k$.}
+
+For each fixed integer $k\ge 2$, define one DFA $M_k$ (so this is a family $\{M_k\}_{k\ge 2}$, not a single DFA that handles all $k$ at once):
+\[
+M_k=(Q_k,\Sigma,\delta_k,q_0,F_k)
+\]
+with
+\[
+Q_k=\{q_0,q_1,\dots,q_{k-1}\},\quad \Sigma=\{0,1\},\quad F_k=\{q_0\}.
+\]
+State meaning: $q_i$ represents that the number of $1$'s seen so far is congruent to $i\pmod k$.
+
+Define transitions by
+\[
+\delta_k(q_i,0)=q_i,
+\]
+and
+\[
+\delta_k(q_i,1)=q_{(i+1)\bmod k}
+\quad\text{for }i=0,1,\dots,k-1.
+\]
+
+Why this works:
+\begin{itemize}
+	\item Reading $0$ leaves the count of $1$'s unchanged, so the residue class does not change.
+	\item Reading $1$ increases the count by $1$, so the residue moves from $i$ to $(i+1)\bmod k$.
+	\item A string is accepted exactly when the final residue is $0$, i.e., when the number of $1$'s is divisible by $k$.
+\end{itemize}
+
+Hence, for every fixed $k\ge 2$, this completely specifies a DFA $M_k$ for ``number of $1$'s divisible by $k$''.
+
+\medskip
+\noindent\textit{Correctness for general $k$:} using the same invariant argument, after reading any prefix $x$, the machine is in $q_i$ where
+\[
+i\equiv \#_1(x)\pmod k.
+\]
+Thus for any full string $w$, $M_k$ accepts $w$ iff the final state is $q_0$ iff
+\[
+\#_1(w)\equiv 0\pmod k,
+\]
+which is exactly the target language.
+
+\newpage\noindent
+\textbf{Question 2} 
+
+We need a DFA for
+\[
+L=\{w\in\{0,1\}^*\mid w\text{ has even length and contains at least one }1\}.
+\]
+
+\medskip
+\noindent\textbf{(a) Write $L$ as an intersection $A\cap B$.}
+
+Define
+\[
+A=\{w\in\{0,1\}^*\mid |w|\text{ is even}\},
+\]
+\[
+B=\{w\in\{0,1\}^*\mid w\text{ contains at least one }1\}.
+\]
+Then clearly
+\[
+L=A\cap B.
+\]
+
+\medskip
+\noindent\textbf{(b) Construct DFAs $M_A$ and $M_B$.}
+
+\textbf{DFA $M_A$ for even length:}
+\[
+M_A=(Q_A,\Sigma,\delta_A,E,F_A)
+\]
+with
+\[
+Q_A=\{E,O\},\quad \Sigma=\{0,1\},\quad F_A=\{E\}.
+\]
+Meaning:
+\begin{itemize}
+	\item $E$: number of symbols read so far is even;
+	\item $O$: number of symbols read so far is odd.
+\end{itemize}
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.3\textwidth]{../plot/Q2_b1.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+% \begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
+%   \node[state, initial, accepting] (E) {E};
+%   \node[state] (O) [right=of E] {O};
+
+%   \path[->]
+%     (E) edge [bend left] node {0,1} (O)
+%     (O) edge [bend left] node {0,1} (E);
+% \end{tikzpicture}
+
+Transitions (each new symbol flips parity):
+\[
+\delta_A(E,0)=O,\ \delta_A(E,1)=O,\ \delta_A(O,0)=E,\ \delta_A(O,1)=E.
+\]
+
+\medskip
+\noindent\textit{Correctness for $M_A$:}
+After reading any prefix $x$, the automaton is in state $E$ iff $|x|$ is even, and in state $O$ iff $|x|$ is odd.
+This holds initially at $\varepsilon$ (state $E$), and each input symbol flips parity, so the invariant is preserved.
+Therefore $M_A$ accepts exactly those strings of even length, i.e., $L(M_A)=A$.
+
+\textbf{DFA $M_B$ for containing at least one $1$:}
+\[
+M_B=(Q_B,\Sigma,\delta_B,N,F_B)
+\]
+with
+\[
+Q_B=\{N,Y\},\quad \Sigma=\{0,1\},\quad F_B=\{Y\}.
+\]
+Meaning:
+\begin{itemize}
+	\item $N$: no $1$ has been seen yet;
+	\item $Y$: at least one $1$ has been seen.
+\end{itemize}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.3\textwidth]{../plot/Q2_b2.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+% \begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
+%   \node[state, initial] (N) {N};
+%   \node[state, accepting] (Y) [right=of N] {Y};
+
+%   \path[->]
+%     (N) edge [loop above] node {0} ()
+%         edge [bend left] node {1} (Y)
+%     (Y) edge [loop above] node {0,1} ();
+% \end{tikzpicture}
+
+Transitions:
+\[
+\delta_B(N,0)=N,\ \delta_B(N,1)=Y,\ \delta_B(Y,0)=Y,\ \delta_B(Y,1)=Y.
+\]
+
+\medskip
+\noindent\textit{Correctness for $M_B$:}
+State $N$ means no $1$ has appeared so far, and state $Y$ means at least one $1$ has appeared.
+Reading $0$ preserves this property, while reading $1$ moves to (or stays in) $Y$.
+Hence the invariant is maintained for every prefix, and acceptance in $Y$ is equivalent to ``contains at least one $1$''.
+So $L(M_B)=B$.
+
+\medskip
+\noindent\textbf{(c) Product construction for $L=A\cap B$.}
+
+Define
+\[
+M=(Q,\Sigma,\delta,q_s,F)
+\]
+where
+\[
+Q=Q_A\times Q_B=\{(E,N),(O,N),(E,Y),(O,Y)\},\quad \Sigma=\{0,1\},
+\]
+\[
+q_s=(E,N),\quad F=F_A\times F_B=\{(E,Y)\}.
+\]
+The transition function is
+\[
+\delta\big((p,q),a\big)=\big(\delta_A(p,a),\delta_B(q,a)\big).
+\]
+
+
+Equivalent transition table:
+\[
+\begin{array}{c|cc}
+\delta & 0 & 1\\\hline
+(E,N) & (O,N) & (O,Y)\\
+(O,N) & (E,N) & (E,Y)\\
+(E,Y) & (O,Y) & (O,Y)\\
+(O,Y) & (E,Y) & (E,Y)
+\end{array}
+\]
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.4\textwidth]{../plot/Q2_c.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+% \begin{center}
+% \begin{tikzpicture}[shorten >=1pt,node distance=3cm,on grid,auto]
+%   \node[state,initial]   (EN)              {$(E,N)$};
+%   \node[state]           (ON) [right=of EN] {$(O,N)$};
+%   \node[state,accepting] (EY) [below=of EN] {$(E,Y)$};
+%   \node[state]           (OY) [right=of EY] {$(O,Y)$};
+
+%   \path[->]
+%     (EN) edge [bend left] node {0} (ON)
+%          edge [bend left] node [left] {1} (OY)
+%     (ON) edge [bend left] node [above] {0} (EN)
+%          edge [bend left] node {1} (EY)
+%     (EY) edge node {0,1} (OY)
+%     (OY) edge [bend left] node {0,1} (EY);
+% \end{tikzpicture}
+% \end{center}
+
+This accepts exactly when both conditions hold simultaneously:
+even length (first component $E$) and at least one $1$ seen (second component $Y$).
+
+\medskip
+\noindent\textit{Correctness for product DFA $M$:}
+For any prefix $x$, the first component of the current state equals the state reached by $M_A$ on $x$, and the second component equals the state reached by $M_B$ on $x$.
+This follows directly from
+\[
+\delta\big((p,q),a\big)=\big(\delta_A(p,a),\delta_B(q,a)\big).
+\]
+Thus $M$ is in $(E,Y)$ after reading $w$ iff $M_A$ accepts $w$ and $M_B$ accepts $w$.
+Therefore
+\[
+L(M)=L(M_A)\cap L(M_B)=A\cap B=L.
+\]
+
+\medskip
+\noindent\textbf{(d) Trace on 0110, 001, 00, and $\varepsilon$.}
+
+Start state is always $(E,N)$.
+
+\begin{enumerate}
+	\item $w=0110$:
+	\[
+	(E,N)\xrightarrow{0}(O,N)\xrightarrow{1}(E,Y)\xrightarrow{1}(O,Y)\xrightarrow{0}(E,Y).
+	\]
+	Final state $(E,Y)\in F$, so \textbf{accept}.
+	(Length $4$ is even, and the string contains $1$.)
+
+	\item $w=001$:
+	\[
+	(E,N)\xrightarrow{0}(O,N)\xrightarrow{0}(E,N)\xrightarrow{1}(O,Y).
+	\]
+	Final state $(O,Y)\notin F$, so \textbf{reject}.
+	(Contains a $1$, but length $3$ is odd.)
+
+	\item $w=00$:
+	\[
+	(E,N)\xrightarrow{0}(O,N)\xrightarrow{0}(E,N).
+	\]
+	Final state $(E,N)\notin F$, so \textbf{reject}.
+	(Length is even, but it contains no $1$.)
+
+	\item $w=\varepsilon$:
+	no symbols are read, so state remains $(E,N)$.
+	Since $(E,N)\notin F$, \textbf{reject}.
+	($\varepsilon$ has even length $0$, but contains no $1$.)
+\end{enumerate}
+
+All four outcomes match the language definition of $L$.
+
+\newpage\noindent
+\textbf{Question 3}
+
+\textbf{Claim:} Every finite language is regular.
+
+\medskip
+\noindent\textbf{Step 1: A DFA for a language containing exactly one string.}
+
+Let $w=a_1a_2\cdots a_n\in\Sigma^*$ be fixed. Consider the language
+\[
+\{w\}.
+\]
+Construct a DFA
+\[
+M_w=(Q,\Sigma,\delta,q_0,F)
+\]
+as follows:
+\begin{itemize}
+	\item States: $Q=\{q_0,q_1,\dots,q_n,d\}$, where $d$ is a dead (trap) state.
+	\item Start state: $q_0$.
+	\item Accept states: $F=\{q_n\}$.
+	\item Intended meaning: $q_i$ means ``the first $i$ symbols read so far match the first $i$ symbols of $w$.''
+\end{itemize}
+
+Define transitions by:
+\begin{itemize}
+	\item For $i=0,1,\dots,n-1$:
+	\[
+	\delta(q_i,a_{i+1})=q_{i+1},
+	\]
+	and for every $b\in\Sigma$ with $b\neq a_{i+1}$, set
+	\[
+	\delta(q_i,b)=d.
+	\]
+	\item From $q_n$, for every $b\in\Sigma$, set $\delta(q_n,b)=d$ (so extra symbols are rejected).
+	\item From the dead state, for every $b\in\Sigma$, set $\delta(d,b)=d$.
+\end{itemize}
+
+% \begin{figure}[ht]
+% \centering
+% \begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+%   \node[state, initial] (q0) {$q_0$};
+%   \node[state] (q1) [right=of q0] {$q_1$};
+%   \node[state] (q2) [right=of q1] {$q_2$};
+%   \node[state, accepting] (q3) [right=of q2] {$q_3$};
+%   \node[state] (d) [below=of q2] {$d$};
+
+%   \path[->]
+% 	(q0) edge node {$a_1$} (q1)
+% 		 edge [bend left] node [above] {others} (d)
+% 	(q1) edge node {$a_2$} (q2)
+% 		 edge [bend left] node [above] {others} (d)
+% 	(q2) edge node {$a_3$} (q3)
+% 		 edge [bend left] node [right] {others} (d)
+% 	(q3) edge [bend left] node [right] {any} (d)
+% 	(d) edge [loop below] node {any} ();
+% \end{tikzpicture}
+% %\caption{DFA accepting only $w=a_1a_2a_3$}
+% \end{figure}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.4\textwidth]{../plot/Q3.jpg}
+	%\caption{DFA for divisibility by 3}
+\end{figure}
+
+Why correct: the only way to end in the accept state $q_n$ is to read exactly
+$a_1,a_2,\dots,a_n$ with no mismatch and no extra symbols. Hence
+\[
+L(M_w)=\{w\}.
+\]
+So every singleton language is regular.
+
+\medskip
+\noindent\textit{Invariant view for $M_w$:}
+after reading a prefix $x$, the machine is in $q_i$ exactly when $x=a_1\cdots a_i$.
+Any mismatch (or any symbol after reaching $q_n$) moves to dead state $d$, from which acceptance is impossible.
+Hence acceptance occurs exactly for the full target string $w$ and no other string.
+
+\medskip
+\noindent\textbf{Step 2: Extend to any finite language.}
+
+Let $L\subseteq\Sigma^*$ be finite. Then either:
+\begin{itemize}
+	\item $L=\emptyset$, which is regular, or
+	\item $L=\{w_1,w_2,\dots,w_m\}$ for some $m\ge 1$.
+\end{itemize}
+
+For each $i$, by Step 1 the singleton $\{w_i\}$ is regular.
+Also,
+\[
+L=\{w_1\}\cup\{w_2\}\cup\cdots\cup\{w_m\}.
+\]
+Regular languages are closed under union, and this is a finite union.
+Therefore $L$ is regular.
+
+\[
+\boxed{\text{Every finite language is regular.}}
+\]
+
+\newpage\noindent
+\textbf{Question 4}
+
+Let $L\subseteq\Sigma^*$ be regular. Then there exists a DFA
+\[
+M=(Q,\Sigma,\delta,q_0,F)
+\]
+such that $L=L(M)$.
+
+We must prove that
+\[
+L^R=\{w^R\mid w\in L\}
+\]
+is also regular.
+
+\medskip
+\noindent\textbf{Construction of an NFA for $L^R$.}
+
+Construct an NFA
+\[
+M'=(Q\cup\{s\},\Sigma,\Delta,s,\{q_0\})
+\]
+where $s\notin Q$ is a new start state, and:
+\begin{itemize}
+	\item For each accept state $f\in F$, add an $\varepsilon$-transition from $s$ to $f$:
+	\[
+	f\in F\implies f\in\Delta(s,\varepsilon).
+	\]
+	(Equivalently, $\Delta(s,\varepsilon)=F$.)
+	\item Reverse every DFA transition:
+	if $\delta(p,a)=q$ in $M$, then in $M'$ put
+	\[
+	p\in\Delta(q,a).
+	\]
+	\item No other transitions are needed (except unspecified transitions go to $\emptyset$).
+\end{itemize}
+
+Intuition:
+\begin{itemize}
+	\item In $M$, acceptance means a path from $q_0$ to some $f\in F$ labeled by $w$.
+	\item In $M'$, we start nondeterministically from such an $f$, and by reversed edges we follow the label in reverse order, ending at $q_0$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Proof of correctness: $L(M')=L^R$.}
+
+We show both inclusions.
+
+\textbf{($\subseteq$)} Let $x\in L(M')$. Then there is an accepting computation of $M'$ on $x$:
+\[
+s\xrightarrow{\varepsilon} f \xrightarrow{x} q_0
+\quad\text{for some }f\in F.
+\]
+Write $x=a_1a_2\cdots a_n$. Because transitions of $M'$ are reversed transitions of $M$,
+the path
+\[
+f\xrightarrow{a_1}r_1\xrightarrow{a_2}\cdots\xrightarrow{a_n}q_0
+\]
+in $M'$ implies the path
+\[
+q_0\xrightarrow{a_n}\cdots\xrightarrow{a_2}r_1\xrightarrow{a_1}f
+\]
+in $M$. Hence $M$ accepts $x^R=a_n\cdots a_2a_1$, so $x^R\in L$, i.e. $x\in L^R$.
+
+\textbf{($\supseteq$)} Let $x\in L^R$. Then $x=w^R$ for some $w\in L$.
+Since $w\in L(M)$, in $M$ there is a path
+\[
+q_0\xrightarrow{w} f
+\quad\text{for some }f\in F.
+\]
+Reverse this path: by construction of $M'$, there is a path
+\[
+f\xrightarrow{w^R} q_0.
+\]
+Because $s\xrightarrow{\varepsilon}f$ is available, $M'$ has
+\[
+s\xrightarrow{\varepsilon} f\xrightarrow{w^R}q_0,
+\]
+so $M'$ accepts $w^R=x$. Therefore $x\in L(M')$.
+
+Thus $L(M')=L^R$.
+
+Finally, every language recognized by an NFA is regular, so $L^R$ is regular.
+
+\[
+\boxed{\text{If }L\text{ is regular, then }L^R\text{ is regular.}}
+\]
+
+\newpage\noindent
+\textbf{Question 5}
+
+Let
+\[
+L=\{a^n b^n c^n\mid n\ge 0\}.
+\]
+We prove that $L$ is not regular using the Pumping Lemma.
+
+\medskip
+\noindent\textbf{Assume for contradiction} that $L$ is regular.
+Then there exists a pumping length $p\ge 1$ such that every string
+$w\in L$ with $|w|\ge p$ can be written as
+\[
+w=xyz
+\]
+with:
+\begin{align*}
+|y|&\ge 1,\\
+|xy|&\le p,\\
+xy^iz&\in L\quad\text{for all }i\ge 0.
+\end{align*}
+
+Choose
+\[
+w=a^p b^p c^p.
+\]
+Clearly $w\in L$ and $|w|=3p\ge p$.
+
+Now consider any decomposition $w=xyz$ satisfying $|xy|\le p$ and $|y|\ge 1$.
+Because the first $p$ symbols of $w$ are all $a$'s, both $x$ and $y$ lie entirely
+within that first block of $a$'s. Therefore
+\[
+y=a^t\quad\text{for some }t\ge 1.
+\]
+
+Pump down with $i=0$. Then
+\[
+xy^0z=xz=a^{p-t}b^pc^p.
+\]
+In this string, the number of $a$'s is $p-t$, while the number of $b$'s and $c$'s is $p$.
+Since $t\ge 1$, we have $p-t\neq p$, so the three counts are not equal.
+Hence
+\[
+xz\notin \{a^n b^n c^n\mid n\ge 0\}=L.
+\]
+
+This contradicts the Pumping Lemma requirement that $xy^iz\in L$ for all $i\ge 0$.
+Therefore our assumption was false.
+
+\[
+\boxed{L=\{a^n b^n c^n\mid n\ge 0\}\text{ is not regular.}}
+\]
+
+
+\newpage\noindent
+\textbf{Appendix/References} (Include references and usage of Generative AI on the last page)
+
+\textbf{Generative AI Usage Declaration}
+
+I used ChatGPT (GPT-5.3-Codex) as a study-support tool only after drafting my own answers.
+Its role was limited to checking clarity and correctness of my reasoning.
+
+Specifically, I used AI to:
+\begin{itemize}
+	\item check DFA definitions and notation;
+	\item verify step-by-step traces for sample strings;
+	\item correct LaTeX text-structure and code-framework formatting for the write-up.
+\end{itemize}
+
+I did not use AI to directly submit unedited final answers. I revised all responses myself,
+and I take full responsibility for the final submission. I can explain and justify each step
+of every construction and proof.
+
+\medskip
+\textbf{Prompt examples used}
+\begin{itemize}
+	\item "Construct a DFA over $\{0,1\}$ where the number of 1s is divisible by 3, and explain why $L(M)=L$."
+	\item "Show the product construction for even length and containing at least one 1, including transition table and sample traces."
+	\item "Provide a Pumping Lemma proof that $\{a^n b^n c^n\mid n\ge 0\}$ is not regular."
+\end{itemize}
+
+\medskip
+\textbf{References}
+\begin{itemize}
+	\item COMP2048 Theory of Computing lecture slides and tutorial worksheets (Weeks 1--3), The University of Queensland, Semester 1, 2026. Topics used: DFA/NFA definitions, closure properties, product construction, and Pumping Lemma.
+	\item Sipser, M. \textit{Introduction to the Theory of Computation}, 3rd ed., Cengage Learning, 2013. Sections used for proof style and core results on regular languages and finite automata.
+	\item COMP2048 Ed Discussion clarifications consulted:
+	\begin{itemize}
+		\item Thread \#22: ``Clarification on A1 - Problem 1.c'' (one DFA $M_k$ for each fixed $k$, complete specification required).
+		\item Thread \#34: ``A1 Q4 What constitutes a regular language?'' (NFA-recognizable languages are regular).
+		\item Thread \#40: ``Proving the properties of a DFA or NFA in A1'' (must justify correctness, i.e., argue $L(M)=L$).
+	\end{itemize}
+	\item All online sources above were accessed in March 2026.
+\end{itemize}
+
+\end{document}

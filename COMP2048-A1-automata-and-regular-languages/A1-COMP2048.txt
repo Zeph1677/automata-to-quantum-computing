@@ -1,0 +1,58 @@
+COMP2048: Assignment 1
+Dr. Kasra Khosoussi
+Semester 1, 2026
+Due Date: 27/03/2026 4:00pm
+Submission Instructions: via Blackboard
+To ensure your work can be graded efficiently and fairly, please follow these requirements
+carefully:
+1. Clarity and Legibility
+• Your solutions must be written clearly and neatly.
+• Be thorough and use proper mathematical notation and show all necessary steps.
+• Illegible work may not be graded.
+• Clearly label each question (e.g., Question 1, Question 2, etc.).
+• Start the answer to each question on a new page.
+• Present your work in a logical and easy-to-follow order.
+2. Scanning Quality
+• Submit a clean, properly scanned document. The scan must be clear and in focus.
+• Pages must be upright (not rotated sideways or upside down).
+• Ensure all pages are included.
+3. Submission Format
+• Upload a single, correctly ordered PDF file to Gradescope (via Blackboard).
+• Verify that each question is correctly assigned to the appropriate page(s) in Grade-
+scope before final submission.
+“AI” Policy: You must acknowledge and reference AI use (e.g., prompts you used). You are
+responsible for the work you submit and must be able to defend and explain it. The teaching
+staff may conduct random interviews to verify understanding. Use these tools to support
+your learning, not to it. We suggest attempting all problems on your own and writing your
+solutionsfirst, andonlythenusingAItoexplorefurther, checkyourunderstanding, ordeepen
+your insights.
+1
+Problem 1. Count of 1s Divisible by 3 [4 points]
+Let L = {w ∈ {0,1}∗ | the number of 1s in w is divisible by 3}.
+(a) Construct a DFA over Σ = {0,1} that accepts exactly L. [1 point]
+(b) Trace your DFA on 0110, 111, 1101, and ε, and verify each outcome. [1 point]
+(c) Explain how this construction can be generalized to build a DFA that accepts strings
+in which the number of 1s is divisible by any given integer k (instead of 3). [2 points]
+Problem 2. Product Construction [4 Points]
+Construct a DFA for the language
+L = {w ∈ {0,1}∗ | w has even length and contains at least one 1}.
+(a) Describe L as an intersection of two simpler languages A and B. [1 point]
+(b) Construct DFA M and M recognizing A and B respectively. [1 point]
+A B
+(c) Use M and M to design a DFA for L. [1 point] Clearly define the states, transition
+A B
+function, start state, and accept states.
+(d) Trace your DFA on 0110, 001, 00, and ε, and verify each outcome. [1 point]
+Problem 3. Finite Languages [4 Points]
+Provethatallfinite languages(i.e.,thosecontainingafinitenumberofstrings)areregular.
+Hint: Start by building a DFA for languages that contain a single string.
+Problem 4. Reversal [4 Points]
+For a language L, define its reversal as
+LR = {wR | w ∈ L}
+where wR denotes the string w written backwards. Prove that if L is regular, then so is LR.
+Hint: GivenaDFAM forL, constructanNFAM′ forLR. Youmayneedtouseε-transitions
+in M′. Think about what the new start state and accept state(s) should be.
+Problem 5. anbncn is Not Regular [4 Points]
+LetL = {anbncn | n ≥ 0}(i.e.,na’sfollowedbynb’s,followedbync’s,forn = 0,1,2,...).
+Prove that L is not regular using the Pumping Lemma.
+2
