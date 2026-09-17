@@ -1,0 +1,183 @@
+\documentclass[10pt,a4paper]{article}
+
+% Your detail and answers are entered after the preamble
+
+%% PREAMBLE: Do not remove any commands %%
+%=========================================
+\newcommand*\CourseCode{COMP2048} 
+\newcommand*\CourseName{Theory of Computing} 
+\newcommand*\Session{Semester 1, 2026} 
+\newcommand*\Title{Assignment 03}
+
+\title{\CourseCode\ \CourseName\ (\Session)\\
+\Title }%-- \textbf{Report Template}}
+\author{}
+\date{} % keep this blank
+
+\usepackage{graphicx,amssymb,caption,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows.meta}
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{float}
+%\usepackage{minted} % For including pretty code
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{geometry}
+\geometry{margin=13mm, bottom=20mm}
+\usepackage{titling}
+\setlength{\droptitle}{-2cm}
+
+\begin{document}
+\maketitle
+\vspace{-30mm}
+
+
+%% ENTER YOUR DETAILS HERE %%
+%=============================
+\section*{Name: Haoyun Jiang% Your name here
+}
+\section*{Student ID: 49109706% Your SID number here
+}
+\section*{Student email: haoyun.jiang@student.uq.edu.au % Your email address
+}
+
+\noindent
+Note: Please enter the name, student ID number and student email to reflect your identity. When submitting to Gradescope, ensure you mark the start of each problem. 
+
+\medskip\hrule
+
+%% ENTER YOUR ANSWERS BELOW %%
+%=============================
+\bigskip\noindent
+\noindent\textbf{Problem 1: Complexity Theory}
+
+\medskip
+\noindent\textbf{(a) If $A \leq_p B$ and $B \in P$, then $A \in P$.}
+
+Let $f$ be a polynomial-time reduction from $A$ to $B$, and let $D_B$ be a polynomial-time decider for $B$. To decide whether an input $x$ is in $A$, compute $f(x)$ and then run $D_B$ on $f(x)$. Because $f$ is computable in polynomial time and $D_B$ also runs in polynomial time, the whole procedure runs in polynomial time. Therefore $A \in P$.
+
+\medskip
+\noindent\textbf{(b) If $A \leq_p B$ and $B \leq_p C$, then $A \leq_p C$.}
+
+Let $f$ be a polynomial-time reduction from $A$ to $B$, and let $g$ be a polynomial-time reduction from $B$ to $C$. Consider the composed function $h(x)=g(f(x))$. Since the composition of two polynomial-time computable functions is still polynomial-time computable, $h$ is a polynomial-time reduction from $A$ to $C$. Thus $A \leq_p C$.
+
+\medskip
+\noindent\textbf{(c) If SAT $\in P$, then $P = NP$.}
+
+SAT is NP-complete, so every language $L \in NP$ satisfies $L \leq_p$ SAT. If SAT were in $P$, then by part (a) every such language $L$ would also be in $P$. Hence $NP \subseteq P$. Since we always have $P \subseteq NP$, it follows that $P = NP$.
+
+\medskip
+\noindent\textbf{(d) If SAT $\notin P$, then $P \neq NP$.}
+
+This is the contrapositive of part (c). If $P = NP$, then SAT would belong to $P$ because SAT is in NP. Therefore, if SAT is not in $P$, it cannot be that $P = NP$. Hence $P \neq NP$.
+
+\medskip
+\noindent\textbf{(e) For every regular language $A$, $A \leq_p$ SAT.}
+
+Every regular language is decidable in linear time, so every regular language lies in $P$. Since $P \subseteq NP$ and SAT is NP-complete, every language in NP has a polynomial-time reduction to SAT. Therefore every regular language $A$ satisfies $A \leq_p$ SAT.
+
+\newpage
+\noindent\textbf{Part II: Quantum Computing Lab}
+
+\medskip
+\noindent\textbf{Question 1. Uniform generation of all $n$-bit strings}
+
+Using $n$ qubits initialized as $\lvert 0\rangle^{\otimes n}$, apply a Hadamard gate to each qubit:
+\[
+H^{\otimes n}\lvert 0\rangle^{\otimes n}
+=
+\frac{1}{\sqrt{2^n}}\sum_{x\in\{0,1\}^n}\lvert x\rangle.
+\]
+Therefore every bitstring appears with probability $1/2^n$ in the computational basis.
+
+\noindent\textbf{Question 2. Finite-shot verification}
+
+Running the circuit with a finite number of shots gives an empirical histogram that approximates the uniform distribution. As the number of shots increases, the observed frequencies converge to the theoretical probabilities (law of large numbers).
+
+\noindent\textbf{Question 3. Measurement in $X$, $Y$, and $Z$ bases}
+
+In the notebook, basis-change gates were used before measurement (e.g., $H$ for $X$ basis, and $S^\dagger H$ for $Y$ basis). For the prepared state in Question 1, the $X$-basis case is deterministic in the expected way, while the $Y$ and $Z$ basis histograms are not sufficient by themselves to identify the basis: they can look statistically similar in outcome probabilities even though the underlying basis states differ.
+
+\noindent\textbf{Question 4. Oracle implementation for $n=2$}
+
+The oracles were implemented as required:
+\begin{itemize}
+\item Constant oracle $C1$: ancilla unchanged.
+\item Balanced oracle $B5$: parity mapping via CNOTs from each input qubit to ancilla.
+\end{itemize}
+The truth-table checks for inputs $00,01,10,11$ matched the expected outputs with probability 1 in statevector verification.
+
+\noindent\textbf{Question 5. Counting balanced functions}
+
+For $n$ input bits, the number of balanced Boolean functions is
+\[
+\binom{2^n}{2^{n-1}}.
+\]
+For $n=2$, this gives $\binom{4}{2}=6$, consistent with the six balanced truth tables shown in the lab. In the notebook run with \texttt{num\_trials = 300}, all six $4$-bit output patterns appeared, and their observed frequencies stayed close to the ideal benchmark of $300/6 = 50$ samples per truth table. Together with the histogram and printed frequency table in the notebook, this provides finite-sample evidence that the random balanced-oracle generator samples the six $n=2$ balanced truth tables roughly uniformly.
+
+\noindent\textbf{Question 6. Deutsch--Jozsa algorithm}
+
+The implemented circuit follows
+\[
+(H^{\otimes n}\otimes I)\,U_f\,(H^{\otimes n}\otimes H)\lvert 0\rangle^{\otimes n}\otimes\lvert 1\rangle.
+\]
+The random balanced-oracle generator now uses fixed-width $n$-bit encoding for each selected input, so it samples exactly half of the $2^n$ inputs without collisions.
+Decision rule used in the notebook:
+\begin{itemize}
+\item Measure all-zero on the first $n$ qubits $\Rightarrow$ classify as \textit{Constant}.
+\item Any nonzero outcome $\Rightarrow$ classify as \textit{Balanced}.
+\end{itemize}
+The code now implements this rule directly by checking whether the measured bitstring equals $0^n$, which is more robust than converting characters individually before classification. Repeated simulation confirmed agreement between measured classification and the secret oracle label.
+In this notebook run, I used \texttt{num\_trials = 300} for balanced-oracle sampling evidence and \texttt{shots = 5000} for the Deutsch--Jozsa histogram check.
+
+\noindent\textbf{Question 7. Classical query complexity}
+
+A deterministic classical algorithm needs $2^{n-1}+1$ oracle queries in the worst case. After seeing the same value on $2^{n-1}$ inputs, both a constant function and a balanced function are still possible; one additional query is required to force a distinction.
+
+\medskip
+The complete executable code, plots, and simulation outputs are included in the submitted notebook file for Part II.
+
+\newpage
+\noindent\textbf{Appendix}
+
+\medskip
+\noindent\textbf{References}
+
+COMP2048 teaching team. (2026). \textit{COMP2048 lecture notes and tutorial materials (Semester 1)} [Course materials]. The University of Queensland.
+
+Microsoft. (2026). \textit{Copilot} [Large language model]. \url{https://copilot.cloud.microsoft/}
+
+Sipser, M. (2013). \textit{Introduction to the theory of computation} (3rd ed.). Cengage Learning.
+
+The University of Queensland Library. (2026). \textit{Guide to acknowledging and referencing AI}. \url{https://guides.library.uq.edu.au/referencing/ai}
+
+Google Colaboratory. (2026). \textit{COMP2048 Quantum Computing Lab notebook} [Google Colab notebook]. \url{https://colab.research.google.com/drive/10XKwgEpVO9sQkC5koF3-nivSiNlY-nnA?usp=sharing}
+
+\medskip
+\noindent\textbf{Generative AI acknowledgement}
+
+I used Generative AI only as a supporting tool to check clarity, notation, and LaTeX presentation after drafting my own solutions. I verified the final arguments and remain fully responsible for the submission.
+
+\medskip
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.0cm}|}
+\hline
+\textbf{Tool} & \textbf{Use} & \textbf{Prompt(s)} & \textbf{Section} & \textbf{Date} \\
+\hline
+Microsoft Copilot (GPT-5.3-Codex) & Clarity and notation check for Part I proof writing after independent drafting. & ``I drafted Problem 1 proofs. Please check logical flow and notation consistency without changing the mathematical claims.'' & Problem 1 & 07 May 2026 \\
+\hline
+Microsoft Copilot (GPT-5.3-Codex) & Helped identify and complete missing placeholder code cells in the Quantum Lab notebook. & ``Find unfinished code cells in the COMP2048\_A3 notebook and complete them according to the lab instructions.'' & Part II code completion & 07 May 2026 \\
+\hline
+Microsoft Copilot (GPT-5.3-Codex) & Assisted in converting notebook outcomes into concise report-style answers for Questions 1--7. & ``Summarize my executed Part II notebook results into concise written answers for each question.'' & Part II write-up & 07 May 2026 \\
+\hline
+Microsoft Copilot (GPT-5.3-Codex) & Formatting support for references and AI acknowledgement section to match prior assignment style. & ``Adjust references and AI acknowledgement format to match Assignment 2 style.'' & Appendix & 07 May 2026 \\
+\hline
+\end{tabular}
+\normalsize
+
+\medskip
+\noindent\textbf{Note on responsibility}
+
+All mathematical arguments, definitions, and final wording were checked by the student. The student accepts full responsibility for the submitted work.
+
+\end{document}

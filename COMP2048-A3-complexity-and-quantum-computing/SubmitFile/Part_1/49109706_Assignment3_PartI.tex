@@ -1,0 +1,163 @@
+\documentclass[10pt,a4paper]{article}
+
+% Your detail and answers are entered after the preamble
+
+%% PREAMBLE: Do not remove any commands %%
+%=========================================
+\newcommand*\CourseCode{COMP2048} 
+\newcommand*\CourseName{Theory of Computing} 
+\newcommand*\Session{Semester 1, 2026} 
+\newcommand*\Title{Assignment 03 -- Part I}
+
+\title{\CourseCode\ \CourseName\ (\Session)\\
+\Title }
+\author{}
+\date{} % keep this blank
+
+\usepackage{graphicx,amssymb,caption,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows.meta}
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{float}
+%\usepackage{minted} % For including pretty code
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{geometry}
+\geometry{margin=13mm, bottom=20mm}
+\usepackage{titling}
+\setlength{\droptitle}{-2cm}
+
+\begin{document}
+\maketitle
+\vspace{-30mm}
+
+
+%% ENTER YOUR DETAILS HERE %%
+%=============================
+\section*{Name: Haoyun Jiang}
+\section*{Student ID: 49109706}
+\section*{Student email: haoyun.jiang@student.uq.edu.au}
+
+\noindent
+Note: Please enter the name, student ID number and student email to reflect your identity. When submitting to Gradescope, ensure you mark the start of each problem. 
+
+\medskip\hrule
+
+%% ENTER YOUR ANSWERS BELOW %%
+%=============================
+\bigskip\noindent
+\noindent\textbf{Problem 1: Complexity Theory}
+
+\medskip
+\noindent\textbf{(a) If $A \leq_p B$ and $B \in P$, then $A \in P$.}
+
+Let $f$ be a polynomial-time reduction from $A$ to $B$, and let $D_B$ be a polynomial-time decider for $B$.
+
+To decide whether an input $x$ is in $A$, do the following.
+
+First compute the value $f(x)$.
+Then run $D_B$ on the instance $f(x)$.
+Accept $x$ exactly when $D_B$ accepts $f(x)$.
+
+This procedure is correct because $f$ is a reduction from $A$ to $B$, so
+\[
+x \in A \iff f(x) \in B.
+\]
+It is efficient because computing $f(x)$ takes polynomial time and running $D_B$ also takes polynomial time, so the total running time is still polynomial.
+
+Therefore $A \in P$.
+\newpage
+\medskip
+\noindent\textbf{(b) If $A \leq_p B$ and $B \leq_p C$, then $A \leq_p C$.}
+
+Let $f$ be a polynomial-time reduction from $A$ to $B$, and let $g$ be a polynomial-time reduction from $B$ to $C$.
+
+Define a new function
+\[
+h(x)=g(f(x)).
+\]
+This function is a reduction from $A$ to $C$ because for every input $x$,
+\[
+x \in A \iff f(x) \in B \iff g(f(x)) \in C.
+\]
+The function $f$ can be computed in polynomial time, and after that $g$ can be applied in polynomial time as well. The composition of two polynomial-time computations is still polynomial time.
+
+So $h$ is a polynomial-time reduction from $A$ to $C$, and therefore $A \leq_p C$.
+\newpage
+\medskip
+\noindent\textbf{(c) If SAT $\in P$, then $P = NP$.}
+
+SAT is NP-complete, so for every language $L \in NP$ there exists a polynomial-time reduction from $L$ to SAT.
+
+Now assume SAT $\in P$. Let $D_{SAT}$ be a polynomial-time decider for SAT. For an arbitrary language $L \in NP$, use its polynomial-time reduction to SAT to transform an input $x$ into an instance $r_L(x)$ of SAT. Then run $D_{SAT}$ on $r_L(x)$.
+
+This decides $L$ in polynomial time, because the reduction step is polynomial time and the SAT decider is also polynomial time. Since $L$ was an arbitrary language in $NP$, every language in $NP$ is also in $P$.
+
+Hence $NP \subseteq P$. Since we always have $P \subseteq NP$, it follows that
+\[
+P = NP.
+\]
+\newpage
+\medskip
+\noindent\textbf{(d) If SAT $\notin P$, then $P \neq NP$.}
+
+Assume, for contradiction, that $P = NP$.
+
+Since SAT is in $NP$, it would then also be in $P$.
+That contradicts the assumption that SAT $\notin P$.
+
+Therefore the assumption $P = NP$ is false, and so
+\[
+P \neq NP.
+\]
+\newpage
+\medskip
+\noindent\textbf{(e) For every regular language $A$, $A \leq_p$ SAT.}
+
+Let $A$ be any regular language.
+
+Every regular language is decidable in linear time, so $A \in P$.
+Because every language in $P$ is also in $NP$, we have $A \in NP$.
+
+Since SAT is NP-complete, every language in $NP$ has a polynomial-time reduction to SAT.
+Therefore $A$ has a polynomial-time reduction to SAT, which means
+\[
+A \leq_p SAT.
+\]
+
+\newpage
+\noindent\textbf{Appendix}
+
+\medskip
+\noindent\textbf{References}
+
+COMP2048 teaching team. (2026). \textit{COMP2048 lecture notes and tutorial materials (Semester 1)} [Course materials]. The University of Queensland.
+
+Microsoft. (2026). \textit{Copilot} [Large language model]. \url{https://copilot.cloud.microsoft/}
+
+Sipser, M. (2013). \textit{Introduction to the theory of computation} (3rd ed.). Cengage Learning.
+
+The University of Queensland Library. (2026). \textit{Guide to acknowledging and referencing AI}. \url{https://guides.library.uq.edu.au/referencing/ai}
+
+\medskip
+\noindent\textbf{Generative AI acknowledgement}
+
+I used Generative AI only as a supporting tool to check clarity, notation, and LaTeX presentation after drafting my own solutions. I verified the final arguments and remain fully responsible for the submission.
+
+\medskip
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.0cm}|}
+\hline
+\textbf{Tool} & \textbf{Use} & \textbf{Prompt(s)} & \textbf{Section} & \textbf{Date} \\
+\hline
+Microsoft Copilot (GPT-5.3-Codex) & Clarity and notation check for Part I proof writing after independent drafting. & ``I drafted Problem 1 proofs. Please check logical flow and notation consistency without changing the mathematical claims.'' & Problem 1 & 07 May 2026 \\
+\hline
+\end{tabular}
+\normalsize
+
+\medskip
+\noindent\textbf{Note on responsibility}
+
+All mathematical arguments, definitions, and final wording were checked by the student. The student accepts full responsibility for the submitted work.
+
+\end{document}
